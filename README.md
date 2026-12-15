@@ -3,13 +3,34 @@
 Live canvas, with 4 pages (homepages, logos, door & window ads, shop cleanup):
 https://claude.ai/artifact/2Vtm8CE4XDszQC3Mpm9PJx
 
-**Review site:** `index.html` plus `concepts/` is a plain static site showing all four homepages as real, animated web pages, with the logos, signage and shop cleanup. It's ready for Netlify (settings in `netlify.toml`) and also opens straight from disk. Search engines are told not to index it.
+**Review site:** `index.html` is the hub. It leads with the **two full website directions**, then the four early homepages, the logos, signage and shop cleanup. Everything is plain static HTML, ready for Netlify (settings in `netlify.toml`), and it also opens straight from disk. Search engines are told not to index it.
 
-Short links on Netlify, set in `_redirects`: `/a`, `/b`, `/c` and `/d` open the four homepages. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/a`. The short links only work on Netlify, not when the files are opened from disk.
+**The two full sites** (grown from homepages A and C):
+
+| | Direction 1 · Precision (`precision/`) | Direction 2 · Coach's Corner (`coach/`) |
+|---|---|---|
+| Look | Black, graphite, volt green; sharp corners, mono labels | Light gray, charcoal, amber; rounded cards, pill buttons |
+| Logo | Logo 1, Edge Ball | Logo 2, Pocket Deck |
+| Opening animation | Headline rises word by word, photo wipes open, hook line draws, Span/Pitch/Grip callouts pop in, ball rolls in, service ticker | Headline rises word by word, amber underline draws under "Perfect.", three photos are dealt in, spinning "1:1" badge |
+
+Each has 7 pages plus a thank-you page: Home, Starter Set, Lessons, Services, Gear guide, Meet Aaron, Visit & book. Shared features:
+
+- **Starter Set builder:** mark shoes or a bag as "already have", add extra one-on-one hours, then "Request this set" opens the booking form already filled in.
+- **Booking form** (Netlify Forms, with a spam honeypot): what they need, name, phone, optional email, experience, days that work, notes. Service links pre-select the right option.
+- **Live "open now" status** from the posted hours, in shop time (Pacific), with today's row highlighted.
+- **Click-to-load map:** nothing loads from Google until the visitor clicks.
+- Mobile menu, sticky header, scroll reveals, and every animation switched off for visitors who ask for reduced motion.
+- SEO and sharing basics: unique titles and descriptions, LocalBusiness structured data with hours, social-share images, home-screen icons.
+- Checked on every page at desktop and phone sizes: no console errors, no broken images, no sideways scrolling, and no automated accessibility (axe) violations, including colour contrast.
+- A "Design concept" bar at the top of every page switches to the same page in the other direction.
+
+Short links on Netlify, set in `_redirects`: `/1` and `/2` open the two full sites. `/a`, `/b`, `/c` and `/d` open the four early homepages. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/1`. The short links only work on Netlify, not when the files are opened from disk. A branded `404.html` catches mistyped links.
 
 | Folder | What's in it |
 |---|---|
-| `concepts/` | The review site's pages: homepages A–D, logos, signage, shop cleanup, and homepage thumbnails |
+| `precision/`, `coach/` | The two full sites: 8 pages each plus that direction's `theme.css` |
+| `assets/` | Shared `css/base.css` and `js/site.js`, WebP photos (`img/`), social-share images (`og/`), home-screen icons (`icons/`) |
+| `concepts/` | The review site's pages: homepages A–D, logos, signage, shop cleanup, and thumbnails |
 | `photos/` | 9 web-ready shop photos: cropped, prices blanked, graded to the gray/black palette |
 | `logos/` | 5 logo boards (PNG @2x) and the 5 marks as SVG |
 | `signage/` | 4 print PDFs at true size (vector, fonts embedded), PNG previews, door vinyl artwork |
@@ -54,11 +75,26 @@ The scripts in `source/` need Python 3 with `opencv-python-headless`, `numpy` an
 - `render_print.js <out-dir> <boards...>`: renders the signs at 2x and the door vinyl (`door-vinyl.html`).
 - `composite.py <door-photo> <render-dir> <out-dir>`: places the signs into the door photo.
 - `render_boards.js` and `render_local.js`: preview renders.
-- `build_site.py` then `site_thumbs.js`, both run from the repo root: rebuild the review site from the canvas boards. Run them again after changing any board.
+- `build_site.py` then `site_thumbs.js`, both run from the repo root: rebuild the hub, early homepages, galleries, `_redirects` and `404.html`, then the thumbnails. Run them again after changing any board.
+- `site/make_images.py`: writes the 800 and 1600 px WebP photos in `assets/img/` from `photos/`.
+- `site/build.py`: writes every page of `precision/` and `coach/`. All copy, hours, services and FAQs live at the top of this one file, so a fact changes in one place.
+- `site/og.js`: renders the social-share images and home-screen icons from `site/og.html`.
+
+Full rebuild, from the repo root: `python3 -I source/site/make_images.py && python3 -I source/site/build.py && python3 -I source/build_site.py && node source/site/og.js && node source/site_thumbs.js`.
 
 The client's original, unedited photos are **not** in this public repo. Some show price tags, and one shows a customer's name label. `photos.py` and `composite.py` need them as input, so keep them somewhere private.
 
 The `*.dc.html` boards load photos from the canvas's uploaded `/_blob/...` URLs. Those only resolve inside the canvas, so swap in `photos/` paths to use the boards elsewhere.
+
+## Turning the chosen direction into the live site
+
+1. Delete the other direction's folder, and in `source/site/build.py` remove the `concept-bar` block and the robots `noindex` line (also the `X-Robots-Tag` header in `netlify.toml`).
+2. Set `SITE_URL` in `source/site/build.py` to the real address, so social-share images use absolute links.
+3. **Forms:** in Netlify, turn on form detection (Site configuration → Forms), redeploy, then add an email notification to Aaron. Send a test request first.
+4. Replace the "Portrait of Aaron" placeholder with a real photo from the launch shoot.
+5. Confirm everything in the list above, plus the Starter Set wording, the services, and the booking-form note ("Aaron will get back to you to set a time").
+6. Add real Google reviews only with permission; none are invented here on purpose.
+7. Point the domain, then submit the site to Google Search Console and update the Google Business Profile link.
 
 ## About the shop-cleanup "after"
 

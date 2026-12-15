@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Template for the social-share images and home-screen icons. Rendered by source/site/og.js. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<style>
+  html, body { margin: 0; }
+  .og { width: 1200px; height: 630px; position: relative; overflow: hidden; font-family: Inter, sans-serif; }
+  .og img.photo { position: absolute; object-fit: cover; }
+  .p { background: #0C0D0F; color: #F2F3F5; background-image: linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 60px 60px; }
+  .p img.photo { right: 0; top: 0; width: 470px; height: 630px; }
+  .p .shade { position: absolute; right: 0; top: 0; width: 470px; height: 630px; background: linear-gradient(90deg, #0C0D0F 0%, rgba(12,13,15,0) 40%); }
+  .p .copy { position: absolute; left: 64px; top: 64px; width: 690px; }
+  .p .eyebrow { font: 500 17px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #A3A8B0; }
+  .p h1 { font: 700 76px/1 'Space Grotesk', sans-serif; letter-spacing: -.035em; margin: 26px 0 0; }
+  .p h1 span { color: #C6F432; }
+  .p .foot { position: absolute; left: 64px; bottom: 56px; display: flex; align-items: center; gap: 18px; }
+  .p .name { font: 700 26px 'Space Grotesk', sans-serif; letter-spacing: .06em; }
+  .p .sub { font: 600 14px Inter, sans-serif; letter-spacing: .3em; color: #C6F432; margin-top: 4px; }
+  .p .hook { position: absolute; left: 0; top: 0; width: 1200px; height: 630px; }
+  .c { background: #F4F4F5; color: #16181C; }
+  .c .copy { position: absolute; left: 64px; top: 70px; width: 640px; }
+  .c .pill { display: inline-block; font: 600 18px Inter, sans-serif; padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid rgba(22,24,28,.1); }
+  .c .pill b { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #FF8A1F; margin-right: 10px; }
+  .c h1 { font: 800 80px/.98 'Bricolage Grotesque', sans-serif; letter-spacing: -.035em; margin: 28px 0 0; }
+  .c h1 u { text-decoration: none; box-shadow: inset 0 -12px 0 #FF8A1F; }
+  .c h1 span { color: #6B717A; }
+  .c .card { position: absolute; background: #fff; padding: 10px; border-radius: 26px; box-shadow: 0 30px 60px rgba(22,24,28,.18); }
+  .c .card img { display: block; object-fit: cover; border-radius: 18px; }
+  .c .k1 { right: 70px; top: 60px; transform: rotate(4deg); }
+  .c .k1 img { width: 380px; height: 290px; }
+  .c .k2 { right: 250px; top: 330px; transform: rotate(-6deg); }
+  .c .k2 img { width: 220px; height: 220px; }
+  .c .foot { position: absolute; left: 64px; bottom: 56px; display: flex; align-items: center; gap: 16px; }
+  .c .name { font: 800 28px 'Bricolage Grotesque', sans-serif; letter-spacing: -.01em; }
+  .c .sub { font: 600 13px Inter, sans-serif; letter-spacing: .2em; color: #555B64; margin-top: 2px; }
+  .icon { width: 180px; height: 180px; display: grid; place-items: center; }
+  .icon.p { background: #0C0D0F; } .icon.c { background: #F4F4F5; }
+</style></head>
+<body>
+<div class="og p" id="og-precision">
+  <img class="photo" src="../../photos/wall-hero.jpg" alt="">
+  <div class="shade"></div>
+  <svg class="hook" viewBox="0 0 1200 630"><path d="M-10 600 C 300 600, 620 560, 900 360" fill="none" stroke="#C6F432" stroke-width="4"/></svg>
+  <div class="copy"><div class="eyebrow">INSIDE LINN LANES · LEBANON, OREGON</div>
+  <h1>Your edge starts with a ball that <span>actually fits.</span></h1></div>
+  <div class="foot"><svg viewBox="0 0 100 100" width="64" height="64"><path d="M46.2 6.2A44 44 0 1 0 93.8 53.8Z" fill="#4A5058"/><line x1="56.8" y1="6.9" x2="93.1" y2="43.2" stroke="#C6F432" stroke-width="6"/><circle cx="33" cy="50" r="5" fill="#0C0D0F"/><circle cx="46" cy="56" r="5" fill="#0C0D0F"/><circle cx="40" cy="75" r="5.8" fill="#0C0D0F"/></svg>
+  <div><div class="name">PLAYERS EDGE</div><div class="sub">PRO SHOP</div></div></div>
+</div>
+<div class="og c" id="og-coach">
+  <div class="card k1"><img src="../../photos/wall-hero.jpg" alt=""></div>
+  <div class="card k2"><img src="../../photos/fit-tools.jpg" alt=""></div>
+  <div class="copy"><div class="pill"><b></b>New bowlers welcome</div>
+  <h1>Never owned a ball? <u>Perfect.</u> <span>Let’s start there.</span></h1></div>
+  <div class="foot" id="coach-foot"></div>
+</div>
+<div class="icon p" id="icon-precision"><svg viewBox="0 0 100 100" width="132" height="132"><path d="M46.2 6.2A44 44 0 1 0 93.8 53.8Z" fill="#4A5058"/><line x1="56.8" y1="6.9" x2="93.1" y2="43.2" stroke="#C6F432" stroke-width="6"/><circle cx="33" cy="50" r="5" fill="#0C0D0F"/><circle cx="46" cy="56" r="5" fill="#0C0D0F"/><circle cx="40" cy="75" r="5.8" fill="#0C0D0F"/></svg></div>
+<div class="icon c" id="icon-coach"></div>
+<script>
+  var dots = [[20,22],[40,22],[60,22],[80,22],[30,40],[50,40],[70,40],[40,58],[60,58],[50,76]];
+  function deck(size) {
+    return '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size + '">' + dots.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#2E3238"/>'; }).join('') +
+      '<path d="M94 99 C 97 84, 80 72, 58 68" fill="none" stroke="#FF8A1F" stroke-width="7" stroke-linecap="round"/></svg>';
+  }
+  document.getElementById('coach-foot').innerHTML = deck(64) + '<div><div class="name">Players Edge</div><div class="sub">PRO SHOP · LINN LANES</div></div>';
+  document.getElementById('icon-coach').innerHTML = deck(132);
+</script>
+</body></html>
