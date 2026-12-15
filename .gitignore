@@ -1,0 +1,15 @@
+# secrets and local config
+.env
+.env.*
+*.pem
+*.key
+# installed packages and caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Players Edge Pro Shop — Homepage C, Coach's Corner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#E9EAEC}
+a{color:#9A4A06}a:hover{color:#111214}
+@keyframes mask{from{transform:translateY(105%)}to{transform:none}}
+@keyframes deal{from{opacity:0;transform:translate(120px,60px) rotate(18deg)}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mk{display:block;animation:mask .9s cubic-bezier(.2,.8,.2,1) both}.dl{animation:deal 1s cubic-bezier(.2,.8,.2,1) both}.pp{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+.sp{animation:spin 24s linear infinite}.hk{stroke-dasharray:200;animation:draw 1.4s ease-out both}.in{animation:in .7s ease both}
+@media (prefers-reduced-motion:reduce){.mk,.dl,.pp,.sp,.hk,.in{animation:none}}
+</style>
+</helmet>
+<div style="background: #E9EAEC; color: #111214; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+<header class="in">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #111214">
+<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><g fill="#3B3F45"><circle cx="20" cy="22" r="7"></circle><circle cx="40" cy="22" r="7"></circle><circle cx="60" cy="22" r="7"></circle><circle cx="80" cy="22" r="7"></circle><circle cx="30" cy="40" r="7"></circle><circle cx="50" cy="40" r="7"></circle><circle cx="70" cy="40" r="7"></circle><circle cx="40" cy="58" r="7"></circle><circle cx="60" cy="58" r="7"></circle><circle cx="50" cy="76" r="7"></circle></g><path class="hk" d="M94 99 C 97 84, 80 72, 58 68" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round" style="animation-delay: .4s"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">Players Edge</span><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: #4A4F57">PRO SHOP · LINN LANES</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px; background: #FFFFFF; padding: 6px; border-radius: 999px; font-weight: 500; font-size: 15px">
+<a href="#starter" style="text-decoration: none; padding: 10px 16px; border-radius: 999px; background: #111214; color: #FFFFFF">Starter Set</a>
+<a href="#hour" style="color: #111214; text-decoration: none; padding: 10px 16px">First Hour</a>
+<a href="#aaron" style="color: #111214; text-decoration: none; padding: 10px 16px">Meet Aaron</a>
+<a href="#faq" style="color: #111214; text-decoration: none; padding: 10px 16px">Questions</a>
+<a href="#visit" style="color: #111214; text-decoration: none; padding: 10px 16px">Visit</a>
+</nav>
+<a href="#visit" style="background: {{accent}}; color: #111214; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Book my first hour</a>
+</div>
+</header>
+
+<section id="top" style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span class="pp" style="align-self: flex-start; background: #FFFFFF; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; display: inline-flex; gap: 10px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{accent}}"></span>New bowlers welcome — no experience needed</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(46px, 6.2vw, 86px); line-height: 0.98; letter-spacing: -0.035em">
+<span style="display: block; overflow: hidden"><span class="mk" style="animation-delay: .1s">Never owned</span></span>
+<span style="display: block; overflow: hidden"><span class="mk" style="animation-delay: .2s">a ball? Perfect.</span></span>
+<span style="display: block; overflow: hidden"><span class="mk" style="animation-delay: .3s; color: #4A4F57">Let's start there.</span></span>
+</h1>
+<p class="in" style="margin: 0; font-size: 19px; line-height: 1.6; color: #30343A; max-width: 540px; animation-delay: .55s">Book a scheduled hour with Aaron Heintzman — a lifelong bowler and certified pro shop tech at Linn Lanes. He'll fit you, coach you and set you up with gear that makes sense for how you bowl.</p>
+<div class="in" style="display: flex; flex-wrap: wrap; gap: 12px; animation-delay: .7s">
+<a href="#starter" style="background: #111214; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 17px 26px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Explore the Starter Set</a>
+<a href="tel:+15414513900" style="background: #FFFFFF; color: #111214; text-decoration: none; font-weight: 600; padding: 17px 26px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Call 541-451-3900</a>
+</div>
+</div>
+<div style="position: relative; height: 520px">
+<img class="dl" src="/_blob/bbfa19ba26de042b672a973b43b2ef36" alt="The ball wall at Players Edge" style="position: absolute; left: 0; top: 30px; width: 78%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; border: 8px solid #FFFFFF; box-shadow: 0 30px 60px rgba(17,18,20,.18); transform: rotate(-4deg); animation-delay: .2s">
+<img class="dl" src="/_blob/0885bb147d9131491a66721d309c1664" alt="Marking a layout with a Pro Sect" style="position: absolute; right: 0; top: 0; width: 52%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 22px; border: 8px solid #FFFFFF; box-shadow: 0 30px 60px rgba(17,18,20,.2); transform: rotate(5deg); animation-delay: .38s">
+<img class="dl" src="/_blob/cea95c98227cad04b9616ca10297c7ae" alt="Hand-fitting gauges" style="position: absolute; right: 8%; bottom: 0; width: 50%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 22px; border: 8px solid #FFFFFF; box-shadow: 0 30px 60px rgba(17,18,20,.22); transform: rotate(-2deg); animation-delay: .56s">
+<div class="pp" style="position: absolute; left: 4%; bottom: 18px; width: 140px; height: 140px; animation-delay: 1s">
+<svg class="sp" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="One hour, one on one"><circle cx="70" cy="70" r="70" fill="{{accent}}"></circle><path id="ring-c" d="M70 70 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" fill="none"></path><text font-family="Inter" font-weight="600" font-size="12.5" letter-spacing="3" fill="#111214"><textPath href="#ring-c">ONE HOUR · ONE-ON-ONE · WITH AARON ·</textPath></text></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px">1:1</span>
+</div>
+</div>
+</section>
+
+<section id="starter" style="padding: 0 20px">
+<div style="max-width: 1320px; margin: 0 auto; background: #111214; color: #F3F4F5; border-radius: 36px; padding: clamp(32px, 5vw, 72px); display: flex; flex-direction: column; gap: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 32px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; background: {{accent}}; color: #111214; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">FEATURED PACKAGE</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 68px); line-height: 1; letter-spacing: -0.03em">The New Bowler Starter Set</h2>
+</div>
+<p style="margin: 0; font-size: 18.5px; line-height: 1.6; color: #C3C7CD">Everything a first-time bowler needs, chosen with you instead of for you. Aaron explains every piece — what it does, and why it's right for you.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 14px">
+<div style="background: #1D1F22; border-radius: 22px; padding: 26px; display: flex; gap: 18px; align-items: flex-start"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="{{accent}}" stroke-width="2.4"><circle cx="24" cy="24" r="20"></circle><circle cx="18" cy="18" r="2.6"></circle><circle cx="27" cy="16" r="2.6"></circle><circle cx="22" cy="29" r="3"></circle></svg><div><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Custom ball</h3><p style="margin: 0; color: #B6BAC1; line-height: 1.55">Chosen for your game and drilled to your hand, right here in the shop.</p></div></div>
+<div style="background: #1D1F22; border-radius: 22px; padding: 26px; display: flex; gap: 18px; align-items: flex-start"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="{{accent}}" stroke-width="2.4"><path d="M8 40 L40 8"></path><path d="M14 34 l4 4 M20 28 l4 4 M26 22 l4 4 M32 16 l4 4"></path><circle cx="10" cy="10" r="5"></circle></svg><div><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Custom fitting</h3><p style="margin: 0; color: #B6BAC1; line-height: 1.55">Span, pitch and thumb measured with pro gauges for a comfortable grip.</p></div></div>
+<div style="background: #1D1F22; border-radius: 22px; padding: 26px; display: flex; gap: 18px; align-items: flex-start"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="{{accent}}" stroke-width="2.4"><circle cx="24" cy="26" r="17"></circle><path d="M24 15 V26 L31 31 M19 4 h10"></path></svg><div><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">One hour of instruction</h3><p style="margin: 0; color: #B6BAC1; line-height: 1.55">Scheduled one-on-one time with Aaron, on the lanes, at your pace.</p></div></div>
+<div style="background: #1D1F22; border-radius: 22px; padding: 26px; display: flex; gap: 18px; align-items: flex-start"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="{{accent}}" stroke-width="2.4"><path d="M5 32 C5 24 10 22 16 22 L22 14 C26 18 30 22 38 24 C43 25 44 28 44 32 Z M5 32 V37 H44 V32"></path></svg><div><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Bowling shoes</h3><p style="margin: 0; color: #B6BAC1; line-height: 1.55">Your size, with a slide sole made for a smooth, confident approach.</p></div></div>
+<div style="background: #1D1F22; border-radius: 22px; padding: 26px; display: flex; gap: 18px; align-items: flex-start"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="{{accent}}" stroke-width="2.4"><rect x="6" y="16" width="36" height="26" rx="6"></rect><path d="M16 16 V10 H32 V16 M6 27 H42"></path></svg><div><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Bowling bag</h3><p style="margin: 0; color: #B6BAC1; line-height: 1.55">Room for your ball, shoes and towel, so you're always ready to roll.</p></div></div>
+<div style="background: #1D1F22; border-radius: 22px; padding: 26px; display: flex; gap: 18px; align-items: flex-start"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="{{accent}}" stroke-width="2.4"><path d="M18 14 H30 V42 H18 Z M20 14 V8 H28 M28 8 L36 6"></path><path d="M10 22 q6 4 0 8 q6 4 0 8"></path></svg><div><h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Ball cleaning kit</h3><p style="margin: 0; color: #B6BAC1; line-height: 1.55">Cleaner and microfiber towel, plus a quick lesson on when to use them.</p></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: {{accent}}; color: #111214; border-radius: 22px; padding: 24px 28px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px">+ Add personal hour sessions</span><span style="font-size: 16.5px">Book more one-on-one hours with Aaron as your game grows.</span></div>
+<a href="#visit" style="background: #111214; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 24px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Start with a fitting</a>
+</div>
+</div>
+</section>
+
+<section id="hour" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px 96px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em; max-width: 820px">What happens in your first hour</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; color: #9A4A06">1</span><h3 style="margin: 0; font-size: 20px">Say hello</h3><p style="margin: 0; color: #3D4148; line-height: 1.55">Tell Aaron how you bowl now, and what you want out of the game.</p></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; color: #9A4A06">2</span><h3 style="margin: 0; font-size: 20px">Get measured</h3><p style="margin: 0; color: #3D4148; line-height: 1.55">Span, pitch and thumb, taken with the same gauges the pros use.</p></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; color: #9A4A06">3</span><h3 style="margin: 0; font-size: 20px">Bowl together</h3><p style="margin: 0; color: #3D4148; line-height: 1.55">Stance, steps and release — small changes, explained simply.</p></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; color: #9A4A06">4</span><h3 style="margin: 0; font-size: 20px">Plan what's next</h3><p style="margin: 0; color: #3D4148; line-height: 1.55">Practice ideas, and gear advice only if it'll actually help.</p></div>
+</div>
+</section>
+
+<section id="aaron" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px; align-items: center">
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #D5D7DB; border-radius: 28px; display: flex; align-items: center; justify-content: center; color: #3D4148; font-size: 16px">Photo: Aaron behind the counter</div>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.18em; color: #9A4A06">MEET AARON HEINTZMAN</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -0.03em">A lifelong bowler who remembers his first frame.</h2>
+<p style="margin: 0; font-size: 18.5px; line-height: 1.65; color: #30343A">Aaron has bowled his whole life, and he knows the first few weeks decide whether someone sticks with it. So he keeps it simple, friendly and honest — the shop is here to help Lebanon bowl better, not to push product.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="background: #FFFFFF; border-radius: 999px; padding: 11px 16px; font-size: 14.5px; font-weight: 500">IBPSIA Pro Shop Technical Training Certified</span>
+<span style="background: #FFFFFF; border-radius: 999px; padding: 11px 16px; font-size: 14.5px; font-weight: 500">Storm VIP Shop · 2025</span>
+<span style="background: #FFFFFF; border-radius: 999px; padding: 11px 16px; font-size: 14.5px; font-weight: 500">Drilling done in-house</span>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.03em">Already bowling? We've got you too.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #30343A">Drilling and layouts, plugs and redrills, finger inserts and thumb slugs, surface adjustments, shoe soles and heels — plus balls, shoes, bags and accessories from Storm, Roto Grip, 900 Global, Columbia 300, Brunswick, Motiv, Dexter and 3G.</p>
+</div>
+<img src="/_blob/70b74d4040447ed726d3f8cd59b19bd6" alt="Performance bowling balls on the wall" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 28px; display: block">
+</div>
+</section>
+
+<section id="faq" style="max-width: 980px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em">New bowler questions</h2>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 26px 28px"><h3 style="margin: 0 0 8px; font-size: 19px">Do I really need my own ball?</h3><p style="margin: 0; color: #3D4148; line-height: 1.6">Not to have fun. But a ball drilled to your hand is easier to hold, easier on your fingers and far more consistent than a house ball.</p></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 26px 28px"><h3 style="margin: 0 0 8px; font-size: 19px">What weight should I use?</h3><p style="margin: 0; color: #3D4148; line-height: 1.6">Usually lighter than you'd guess. Aaron will help you find one you can control comfortably for a full league night.</p></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 26px 28px"><h3 style="margin: 0 0 8px; font-size: 19px">What if I'm not sure I'll stick with it?</h3><p style="margin: 0; color: #3D4148; line-height: 1.6">Start with a one-hour session. No gear required and no pressure — just a better feel for the game.</p></div>
+</section>
+
+<section id="visit" style="padding: 0 20px 20px">
+<div style="max-width: 1320px; margin: 0 auto; background: #111214; color: #F3F4F5; border-radius: 36px; padding: clamp(32px, 5vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 58px); line-height: 1; letter-spacing: -0.03em">Come find us at Linn Lanes.</h2>
+<p style="margin: 0; font-size: 18.5px; color: #C3C7CD">2250 S Main Rd, Lebanon, OR 97355</p>
+<a href="tel:+15414513900" style="align-self: flex-start; background: {{accent}}; color: #111214; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; padding: 14px 24px; border-radius: 999px">541-451-3900</a>
+<p style="margin: 0; color: #B6BAC1; font-size: 16px">Call for an appointment, or schedule at the front desk.</p>
+</div>
+<div style="display: flex; flex-direction: column; font-size: 16.5px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #2C2F33"><span>Monday</span><span style="color: #C3C7CD">1–3:30 &amp; 4:30–7 pm</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #2C2F33"><span>Tuesday</span><span style="color: {{accent}}">By appointment</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #2C2F33"><span>Wednesday</span><span style="color: #C3C7CD">1–3:30 &amp; 4:30–6 pm</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #2C2F33"><span>Thursday</span><span style="color: #C3C7CD">2–4 &amp; 5–6 pm</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #2C2F33"><span>Friday</span><span style="color: #C3C7CD">12–3:30 &amp; 4:30–7 pm</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #2C2F33"><span>Saturday</span><span style="color: {{accent}}">By appointment</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0"><span>Sunday</span><span style="color: #8F949B">Closed</span></div>
+</div>
+</div>
+<p style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 8px; font-size: 14px; color: #4A4F57">Players Edge Pro Shop · Aaron Heintzman, owner · Visa, Mastercard, Discover, Amex, JCB, Diners Club</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF8A1F","options":["#FF8A1F","#C6F432","#FF4438","#22D3EE"]},"$preview":{"width":1440,"height":4720}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#FF8A1F' };
+}
+}
+</script>
+</body>
+</html>

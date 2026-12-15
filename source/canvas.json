@@ -1,0 +1,176 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-15T18:30:00Z"
+},
+"title": "Players Edge Pro Shop — Website, Logos & Shop Signage",
+"launch": {
+"view": "canvas",
+"page": "home"
+},
+"pages": [
+{
+"id": "home",
+"name": "Homepages (4)"
+},
+{
+"id": "logos",
+"name": "Logos (5)"
+},
+{
+"id": "signage",
+"name": "Door & window ads"
+},
+{
+"id": "shop",
+"name": "Shop cleanup"
+}
+],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 5330,
+"title": "Homepage A — Precision (volt)",
+"expand": "fill",
+"page": "home"
+},
+"Home-B.dc.html": {
+"x": 1560,
+"y": 0,
+"w": 1440,
+"h": 4990,
+"title": "Homepage B — Lane Lines (red)",
+"expand": "fill",
+"page": "home"
+},
+"Home-C.dc.html": {
+"x": 3120,
+"y": 0,
+"w": 1440,
+"h": 4720,
+"title": "Homepage C — Coach's Corner (amber, light)",
+"expand": "fill",
+"page": "home"
+},
+"Home-D.dc.html": {
+"x": 4680,
+"y": 0,
+"w": 1440,
+"h": 3600,
+"title": "Homepage D — Pro Lab (cyan, bento)",
+"expand": "fill",
+"page": "home",
+"is_interactive": true
+},
+"Logo-1.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1000,
+"h": 700,
+"title": "Logo 1 — Edge Ball",
+"page": "logos"
+},
+"Logo-2.dc.html": {
+"x": 1080,
+"y": 0,
+"w": 1000,
+"h": 700,
+"title": "Logo 2 — Pocket Deck",
+"page": "logos"
+},
+"Logo-3.dc.html": {
+"x": 2160,
+"y": 0,
+"w": 1000,
+"h": 700,
+"title": "Logo 3 — Lane Arrows",
+"page": "logos"
+},
+"Logo-4.dc.html": {
+"x": 0,
+"y": 820,
+"w": 1000,
+"h": 700,
+"title": "Logo 4 — Pin Crest",
+"page": "logos"
+},
+"Logo-5.dc.html": {
+"x": 1080,
+"y": 820,
+"w": 1000,
+"h": 700,
+"title": "Logo 5 — PE Hook Monogram",
+"page": "logos"
+},
+"Sign-Window.dc.html": {
+"x": 0,
+"y": 0,
+"w": 720,
+"h": 1512,
+"title": "Window cling — approx. 20 × 42 in (measure the glass)",
+"page": "signage"
+},
+"Sign-Door.dc.html": {
+"x": 800,
+"y": 0,
+"w": 770,
+"h": 980,
+"title": "Door poster — 22 × 28 in, fits the existing frame",
+"page": "signage"
+},
+"Sign-Services.dc.html": {
+"x": 1650,
+"y": 0,
+"w": 660,
+"h": 1020,
+"title": "Front-desk poster — 11 × 17 in",
+"page": "signage"
+},
+"Sign-Hours.dc.html": {
+"x": 2390,
+"y": 0,
+"w": 680,
+"h": 880,
+"title": "Hours card — 8.5 × 11 in",
+"page": "signage"
+},
+"Sign-Mockup.dc.html": {
+"x": 800,
+"y": 1120,
+"w": 1600,
+"h": 1000,
+"title": "Before / after — door & window photo mockup",
+"page": "signage"
+},
+"Shop-Refresh.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1600,
+"h": 2150,
+"title": "Shop cleanup — same layout, less clutter",
+"page": "shop"
+}
+},
+"order": [
+"Main.dc.html",
+"Home-B.dc.html",
+"Home-C.dc.html",
+"Home-D.dc.html",
+"Logo-1.dc.html",
+"Logo-2.dc.html",
+"Logo-3.dc.html",
+"Logo-4.dc.html",
+"Logo-5.dc.html",
+"Sign-Window.dc.html",
+"Sign-Door.dc.html",
+"Sign-Services.dc.html",
+"Sign-Hours.dc.html",
+"Sign-Mockup.dc.html",
+"Shop-Refresh.dc.html"
+],
+"notes": {},
+"designSystems": []
+}
