@@ -3,8 +3,11 @@
 Live canvas, with 4 pages (homepages, logos, door & window ads, shop cleanup):
 https://claude.ai/artifact/2Vtm8CE4XDszQC3Mpm9PJx
 
+**Review site:** `index.html` plus `concepts/` is a plain static site showing all four homepages as real, animated web pages, with the logos, signage and shop cleanup. It's ready for Netlify (settings in `netlify.toml`) and also opens straight from disk. Search engines are told not to index it.
+
 | Folder | What's in it |
 |---|---|
+| `concepts/` | The review site's pages: homepages A–D, logos, signage, shop cleanup, and homepage thumbnails |
 | `photos/` | 9 web-ready shop photos: cropped, prices blanked, graded to the gray/black palette |
 | `logos/` | 5 logo boards (PNG @2x) and the 5 marks as SVG |
 | `signage/` | 4 print PDFs at true size (vector, fonts embedded), PNG previews, door vinyl artwork |
@@ -49,6 +52,7 @@ The scripts in `source/` need Python 3 with `opencv-python-headless`, `numpy` an
 - `render_print.js <out-dir> <boards...>`: renders the signs at 2x and the door vinyl (`door-vinyl.html`).
 - `composite.py <door-photo> <render-dir> <out-dir>`: places the signs into the door photo.
 - `render_boards.js` and `render_local.js`: preview renders.
+- `build_site.py` then `site_thumbs.js`, both run from the repo root: rebuild the review site from the canvas boards. Run them again after changing any board.
 
 The client's original, unedited photos are **not** in this public repo. Some show price tags, and one shows a customer's name label. `photos.py` and `composite.py` need them as input, so keep them somewhere private.
 

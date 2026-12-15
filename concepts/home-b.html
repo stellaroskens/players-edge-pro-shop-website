@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Players Edge Pro Shop — Homepage B, Lane Lines (Design concepts for review — not the live site)</title>
+<link rel="icon" href="../logos/logo-3-lane-arrows-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#101113}
+a{color:#FF4438}a:hover{color:#FF7A70}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+@keyframes boards{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+@keyframes lit{0%,100%{fill:#4A4E55}40%{fill:#FF4438}}
+@keyframes ball{0%{transform:translate(270px,690px) scale(1);opacity:0}6%{opacity:1}12.5%{transform:translate(279px,602px) scale(.91)}25%{transform:translate(284px,519px) scale(.83)}37.5%{transform:translate(284px,441px) scale(.75)}50%{transform:translate(279px,367px) scale(.67)}62.5%{transform:translate(269px,297px) scale(.6)}75%{transform:translate(254px,231px) scale(.53)}87.5%{transform:translate(234px,169px) scale(.47)}100%{transform:translate(209px,118px) scale(.41);opacity:1}}
+@keyframes knock{from{opacity:1;transform:none}to{opacity:.16;transform:translateY(-7px)}}
+@keyframes burst{from{opacity:.75;transform:scale(.2)}to{opacity:0;transform:scale(3.2)}}
+@keyframes strike{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.up{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.sl{animation:slide .9s cubic-bezier(.2,.7,.2,1) both}.bd{transform-origin:50% 100%;transform-box:fill-box;animation:boards .9s cubic-bezier(.2,.7,.2,1) both}
+.ar{animation:lit 1.1s ease both}.bl{animation:ball 1.7s cubic-bezier(.35,.1,.45,1) both}.pn{transform-box:fill-box;transform-origin:center;animation:knock .5s ease-out both}.bu{transform-box:fill-box;transform-origin:center;animation:burst .8s ease-out both}
+.sx{stroke-dasharray:60;animation:strike .35s ease-out both}.tk{animation:tick 38s linear infinite}
+@media (prefers-reduced-motion:reduce){.up,.sl,.bd,.ar,.bl,.pn,.bu,.sx,.tk{animation:none}}
+</style>
+</head>
+<body>
+<div style="background: #101113; color: #F4F4F5; font-family: Barlow, system-ui, sans-serif; overflow: hidden">
+
+<header class="up" style="border-bottom: 1px solid #26282C">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #F4F4F5">
+<svg viewBox="0 0 84 44" width="62" height="32" aria-hidden="true"><polygon points="6,24 1,42 11,42" fill="#6B7078"></polygon><polygon points="18,18 13,36 23,36" fill="#6B7078"></polygon><polygon points="30,12 25,30 35,30" fill="#6B7078"></polygon><polygon points="42,4 37,24 47,24" fill="#FF4438"></polygon><polygon points="54,12 49,30 59,30" fill="#6B7078"></polygon><polygon points="66,18 61,36 71,36" fill="#6B7078"></polygon><polygon points="78,24 73,42 83,42" fill="#6B7078"></polygon></svg>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 26px; letter-spacing: 0.01em; line-height: 1">PLAYERS EDGE <span style="font-style: normal; font-weight: 600; font-size: 15px; letter-spacing: 0.24em; color: #A6A9AF">PRO SHOP</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em">
+<a href="#starter" style="color: #D9DADD; text-decoration: none">Starter Set</a>
+<a href="#coach" style="color: #D9DADD; text-decoration: none">Coaching</a>
+<a href="#services" style="color: #D9DADD; text-decoration: none">Services</a>
+<a href="#visit" style="color: #D9DADD; text-decoration: none">Visit</a>
+</nav>
+<a href="tel:+15414513900" style="background: #FF4438; color: #101113; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.05em; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%)">Call 541-451-3900</a>
+</div>
+</header>
+
+<section id="top" style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<p class="up" style="margin: 0; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; color: #FF4438">LEBANON'S PRO SHOP · INSIDE LINN LANES</p>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(64px, 9vw, 132px); line-height: 0.86; letter-spacing: -0.01em; text-transform: uppercase">
+<span class="sl" style="display: block; animation-delay: .15s">Bowl with</span>
+<span class="sl" style="display: block; animation-delay: .3s">an <span style="color: #FF4438">edge.</span></span>
+</h1>
+<p class="up" style="margin: 0; font-size: 20px; line-height: 1.55; color: #C4C6CB; max-width: 520px; animation-delay: .5s">Custom-fit gear and one-on-one coaching from lifelong bowler Aaron Heintzman — for brand-new bowlers and league regulars alike.</p>
+<div class="up" style="display: flex; flex-wrap: wrap; gap: 14px; animation-delay: .65s">
+<a href="#starter" style="background: #FF4438; color: #101113; text-decoration: none; font-weight: 700; font-size: 16px; padding: 17px 26px; min-height: 44px; box-sizing: border-box; text-transform: uppercase; letter-spacing: 0.05em; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)">Get the Starter Set</a>
+<a href="#coach" style="border: 1px solid #4A4E55; color: #F4F4F5; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; min-height: 44px; box-sizing: border-box; text-transform: uppercase; letter-spacing: 0.05em">Book an hour with Aaron</a>
+</div>
+<div class="up" style="display: flex; align-items: center; gap: 14px; animation-delay: .8s">
+<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" fill="none" stroke="#4A4E55" stroke-width="2"></rect><path class="sx" d="M11 11 L33 33 M33 11 L11 33" stroke="#FF4438" stroke-width="4" fill="none" style="animation-delay: 2.5s"></path></svg>
+<span style="font-size: 15px; color: #A6A9AF; line-height: 1.45">IBPSIA Pro Shop Technical Training Certified<br>Storm VIP Shop member, 2025</span>
+</div>
+</div>
+<div style="position: relative; display: flex; justify-content: center">
+<svg viewBox="0 0 400 720" style="width: 100%; max-width: 440px; height: auto; display: block" role="img" aria-label="A ball hooking down the lane into the pocket">
+<polygon points="140,40 260,40 380,700 20,700" fill="#1A1B1E"></polygon>
+<g class="bd" style="animation-delay: .1s"><line x1="155" y1="40" x2="66" y2="700" stroke="#2B2D31"></line><line x1="170" y1="40" x2="112" y2="700" stroke="#2B2D31"></line><line x1="185" y1="40" x2="157" y2="700" stroke="#2B2D31"></line><line x1="200" y1="40" x2="200" y2="700" stroke="#2B2D31"></line><line x1="215" y1="40" x2="243" y2="700" stroke="#2B2D31"></line><line x1="230" y1="40" x2="288" y2="700" stroke="#2B2D31"></line><line x1="245" y1="40" x2="334" y2="700" stroke="#2B2D31"></line></g>
+<line x1="140" y1="40" x2="20" y2="700" stroke="#4A4E55" stroke-width="2"></line><line x1="260" y1="40" x2="380" y2="700" stroke="#4A4E55" stroke-width="2"></line>
+<polygon class="ar" points="68,476 62,496 74,496" style="animation-delay: .5s"></polygon><polygon class="ar" points="113,468 107,488 119,488" style="animation-delay: .62s"></polygon><polygon class="ar" points="157,460 151,480 163,480" style="animation-delay: .74s"></polygon>
+<polygon points="200,450 193,472 207,472" fill="#FF4438" class="up" style="animation-delay: .86s"></polygon>
+<polygon class="ar" points="243,460 237,480 249,480" style="animation-delay: .74s"></polygon><polygon class="ar" points="287,468 281,488 293,488" style="animation-delay: .62s"></polygon><polygon class="ar" points="332,476 326,496 338,496" style="animation-delay: .5s"></polygon>
+<g fill="#E9EAEC"><circle class="pn" cx="200" cy="106" r="5" style="animation-delay: 2.35s"></circle><circle class="pn" cx="190" cy="96" r="4.6" style="animation-delay: 2.38s"></circle><circle class="pn" cx="210" cy="96" r="4.6" style="animation-delay: 2.36s"></circle><circle class="pn" cx="180" cy="87" r="4.3" style="animation-delay: 2.42s"></circle><circle class="pn" cx="200" cy="87" r="4.3" style="animation-delay: 2.4s"></circle><circle class="pn" cx="220" cy="87" r="4.3" style="animation-delay: 2.39s"></circle><circle class="pn" cx="170" cy="79" r="4" style="animation-delay: 2.47s"></circle><circle class="pn" cx="190" cy="79" r="4" style="animation-delay: 2.44s"></circle><circle class="pn" cx="210" cy="79" r="4" style="animation-delay: 2.43s"></circle><circle class="pn" cx="230" cy="79" r="4" style="animation-delay: 2.45s"></circle></g>
+<circle class="bu" cx="205" cy="100" r="22" fill="none" stroke="#FF4438" stroke-width="3" style="animation-delay: 2.3s"></circle>
+<g class="bl" transform="translate(209 118) scale(.41)" style="animation-delay: .7s"><circle r="17" fill="#FF4438"></circle><circle cx="-5" cy="-5" r="2.6" fill="#101113"></circle><circle cx="4" cy="-6" r="2.6" fill="#101113"></circle><circle cx="0" cy="5" r="3" fill="#101113"></circle></g>
+</svg>
+</div>
+</section>
+
+<div style="border-top: 1px solid #26282C; border-bottom: 1px solid #26282C; background: #FF4438; color: #101113; overflow: hidden; white-space: nowrap">
+<div class="tk" style="display: inline-flex; gap: 40px; padding: 14px 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-style: italic; font-size: 24px; text-transform: uppercase; letter-spacing: 0.04em">
+<span>Custom drilling</span><span>✕</span><span>Hand fitting</span><span>✕</span><span>1-on-1 coaching</span><span>✕</span><span>Inserts &amp; thumb slugs</span><span>✕</span><span>Plugs &amp; redrills</span><span>✕</span><span>Surface adjustments</span><span>✕</span><span>Shoe soles &amp; heels</span><span>✕</span>
+<span>Custom drilling</span><span>✕</span><span>Hand fitting</span><span>✕</span><span>1-on-1 coaching</span><span>✕</span><span>Inserts &amp; thumb slugs</span><span>✕</span><span>Plugs &amp; redrills</span><span>✕</span><span>Surface adjustments</span><span>✕</span><span>Shoe soles &amp; heels</span><span>✕</span>
+</div>
+</div>
+
+<section id="starter" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 32px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; color: #FF4438">THE NEW BOWLER STARTER SET</p>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(48px, 6vw, 84px); line-height: 0.9; text-transform: uppercase">Your starter set, frame by frame.</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C4C6CB">Six pieces, fitted to you and explained along the way. No house balls, no rental shoes — just your own gear and someone in your corner who has bowled his whole life.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); border-left: 2px solid #3A3D42; border-top: 2px solid #3A3D42">
+<div style="border-right: 2px solid #3A3D42; border-bottom: 2px solid #3A3D42; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; position: relative"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #A6A9AF">FRAME 1</span><span style="width: 34px; height: 34px; border: 2px solid #3A3D42; display: flex; align-items: center; justify-content: center; color: #FF4438; font-weight: 800">✕</span></div><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Custom ball</h3><p style="margin: 0; color: #A6A9AF; line-height: 1.55; font-size: 16.5px">Picked for your speed and hand, drilled in-house on a Jayhawk press.</p></div>
+<div style="border-right: 2px solid #3A3D42; border-bottom: 2px solid #3A3D42; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #A6A9AF">FRAME 2</span><span style="width: 34px; height: 34px; border: 2px solid #3A3D42; display: flex; align-items: center; justify-content: center; color: #FF4438; font-weight: 800">✕</span></div><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Custom fitting</h3><p style="margin: 0; color: #A6A9AF; line-height: 1.55; font-size: 16.5px">Span, pitch and thumb measured so the ball releases clean.</p></div>
+<div style="border-right: 2px solid #3A3D42; border-bottom: 2px solid #3A3D42; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #A6A9AF">FRAME 3</span><span style="width: 34px; height: 34px; border: 2px solid #3A3D42; display: flex; align-items: center; justify-content: center; color: #FF4438; font-weight: 800">✕</span></div><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">1-hour lesson</h3><p style="margin: 0; color: #A6A9AF; line-height: 1.55; font-size: 16.5px">One-on-one with Aaron on the lanes: stance, approach, release, targeting.</p></div>
+<div style="border-right: 2px solid #3A3D42; border-bottom: 2px solid #3A3D42; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #A6A9AF">FRAME 4</span><span style="width: 34px; height: 34px; border: 2px solid #3A3D42; display: flex; align-items: center; justify-content: center; color: #FF4438; font-weight: 800">✕</span></div><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Bowling shoes</h3><p style="margin: 0; color: #A6A9AF; line-height: 1.55; font-size: 16.5px">Sized right, with a slide sole for a smooth, steady approach.</p></div>
+<div style="border-right: 2px solid #3A3D42; border-bottom: 2px solid #3A3D42; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #A6A9AF">FRAME 5</span><span style="width: 34px; height: 34px; border: 2px solid #3A3D42; display: flex; align-items: center; justify-content: center; color: #FF4438; font-weight: 800">✕</span></div><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Bowling bag</h3><p style="margin: 0; color: #A6A9AF; line-height: 1.55; font-size: 16.5px">One bag for your ball, shoes and towel — ready for league night.</p></div>
+<div style="border-right: 2px solid #3A3D42; border-bottom: 2px solid #3A3D42; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #A6A9AF">FRAME 6</span><span style="width: 34px; height: 34px; border: 2px solid #3A3D42; display: flex; align-items: center; justify-content: center; color: #FF4438; font-weight: 800">✕</span></div><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Ball cleaning kit</h3><p style="margin: 0; color: #A6A9AF; line-height: 1.55; font-size: 16.5px">Cleaner and microfiber towel to keep your ball's reaction consistent.</p></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; align-items: center; background: #1A1B1E; padding: 30px 32px; border: 2px solid #FF4438">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #FF4438">10TH FRAME · ADD-ON</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; text-transform: uppercase; line-height: 1">Personal hour sessions</span><span style="color: #C4C6CB; font-size: 17px; line-height: 1.5">Keep going with Aaron — book extra one-hour sessions whenever you're ready.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end"><a href="tel:+15414513900" style="background: #FF4438; color: #101113; text-decoration: none; font-weight: 700; font-size: 16px; padding: 17px 26px; min-height: 44px; box-sizing: border-box; text-transform: uppercase; letter-spacing: 0.05em">Book your fitting</a><span style="color: #A6A9AF; font-size: 15px; line-height: 1.5; max-width: 300px">Or schedule at the Linn Lanes front desk. Pricing is talked through up front.</span></div>
+</div>
+</section>
+
+<section id="coach" style="background: #17181B; border-top: 1px solid #26282C; border-bottom: 1px solid #26282C">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; align-items: center">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #222428; display: flex; align-items: center; justify-content: center; color: #A6A9AF; font-size: 16px">Photo: Aaron coaching on the approach</div>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; color: #FF4438">MEET YOUR COACH</p>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; text-transform: uppercase">Bowled his whole life. Still loves teaching it.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.65; color: #C4C6CB">Aaron Heintzman is a lifelong bowler and an IBPSIA-trained pro shop technician. His favorite customer is the one who has never owned a ball — because the first hour sets up everything after it.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #33363B">
+<div style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid #33363B; font-size: 17px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; color: #FF4438; width: 28px">1</span>Scheduled hour, just you and Aaron</div>
+<div style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid #33363B; font-size: 17px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; color: #FF4438; width: 28px">2</span>Plain-language tips, one change at a time</div>
+<div style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid #33363B; font-size: 17px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; color: #FF4438; width: 28px">3</span>A practice plan you can take to league night</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; color: #FF4438">BEHIND THE COUNTER</p>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; text-transform: uppercase">The work happens right here.</h2>
+<div style="display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2B2D31"><strong style="font-size: 19px">Ball drilling &amp; layouts</strong><span style="color: #A6A9AF">Jayhawk · Tri-Oval · Pro Sect</span></div>
+<div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2B2D31"><strong style="font-size: 19px">Finger inserts &amp; thumb slugs</strong><span style="color: #A6A9AF">VISE</span></div>
+<div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2B2D31"><strong style="font-size: 19px">Plugs &amp; redrills</strong><span style="color: #A6A9AF">Refit a ball you love</span></div>
+<div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2B2D31"><strong style="font-size: 19px">Surface adjustments</strong><span style="color: #A6A9AF">Sanded &amp; polished</span></div>
+<div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2B2D31"><strong style="font-size: 19px">Shoe soles &amp; heels</strong><span style="color: #A6A9AF">Dexter · 3G</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<img src="../photos/drill-bits.jpg" alt="Drill bits on the carousel" style="grid-column: span 2; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<img src="../photos/layout.jpg" alt="Pro Sect layout tool on a ball" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block">
+<img src="../photos/drill-press.jpg" alt="Jayhawk drill press" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block">
+</div>
+</section>
+
+<section style="position: relative; overflow: hidden; border-top: 1px solid #26282C">
+<img src="../photos/wall-straight.jpg" alt="Wall of performance bowling balls" style="width: 100%; height: 520px; object-fit: cover; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(0deg, #101113 8%, rgba(16,17,19,0.25) 60%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; max-width: 1280px; margin: 0 auto; padding: 0 32px 48px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(40px, 4.5vw, 64px); line-height: 0.95; text-transform: uppercase; max-width: 760px">The right ball for your game — not the priciest one on the wall.</h2>
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.16em; color: #D9DADD">STORM · ROTO GRIP · 900 GLOBAL · COLUMBIA 300 · BRUNSWICK · MOTIV · DEXTER · 3G</p>
+</div>
+</section>
+
+<section id="visit" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; color: #FF4438">VISIT</p>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 60px; line-height: 0.92; text-transform: uppercase">Linn Lanes,<br>Lebanon OR</h2>
+<p style="margin: 0; font-size: 19px; color: #C4C6CB">2250 S Main Rd, Lebanon, OR 97355</p>
+<a href="tel:+15414513900" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; color: #FF4438; text-decoration: none">541-451-3900</a>
+<p style="margin: 0; color: #A6A9AF; font-size: 16px">Call for an appointment or schedule at the front desk.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 2px; background: #2B2D31; border: 2px solid #2B2D31; align-self: start">
+<div style="background: #17181B; padding: 18px"><div style="font-weight: 700; color: #A6A9AF; font-size: 14px; letter-spacing: 0.12em">MON</div><div style="margin-top: 6px; font-size: 17px">1–3:30<br>4:30–7</div></div>
+<div style="background: #17181B; padding: 18px"><div style="font-weight: 700; color: #A6A9AF; font-size: 14px; letter-spacing: 0.12em">TUE</div><div style="margin-top: 6px; font-size: 17px; color: #FF4438">By appt.</div></div>
+<div style="background: #17181B; padding: 18px"><div style="font-weight: 700; color: #A6A9AF; font-size: 14px; letter-spacing: 0.12em">WED</div><div style="margin-top: 6px; font-size: 17px">1–3:30<br>4:30–6</div></div>
+<div style="background: #17181B; padding: 18px"><div style="font-weight: 700; color: #A6A9AF; font-size: 14px; letter-spacing: 0.12em">THU</div><div style="margin-top: 6px; font-size: 17px">2–4<br>5–6</div></div>
+<div style="background: #17181B; padding: 18px"><div style="font-weight: 700; color: #A6A9AF; font-size: 14px; letter-spacing: 0.12em">FRI</div><div style="margin-top: 6px; font-size: 17px">12–3:30<br>4:30–7</div></div>
+<div style="background: #17181B; padding: 18px"><div style="font-weight: 700; color: #A6A9AF; font-size: 14px; letter-spacing: 0.12em">SAT</div><div style="margin-top: 6px; font-size: 17px; color: #FF4438">By appt.</div></div>
+<div style="background: #17181B; padding: 18px"><div style="font-weight: 700; color: #A6A9AF; font-size: 14px; letter-spacing: 0.12em">SUN</div><div style="margin-top: 6px; font-size: 17px; color: #8C9097">Closed</div></div>
+<a href="tel:+15414513900" style="background: #FF4438; color: #101113; padding: 18px; text-decoration: none"><div style="font-weight: 700; font-size: 14px; letter-spacing: 0.12em">BOOK</div><div style="margin-top: 6px; font-size: 17px; font-weight: 600">Call ahead</div></a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #26282C">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14.5px; color: #8C9097"><span>Players Edge Pro Shop · Aaron Heintzman, owner</span><span>Visa · Mastercard · Discover · Amex · JCB · Diners Club</span></div>
+</footer>
+</div>
+<nav aria-label="Concept navigation" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(12,13,15,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font:500 13px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);white-space:nowrap"><a href="home-a.html" style="color:#F2F3F5;text-decoration:none;padding:8px 12px;border-radius:999px;display:inline-block" aria-label="Previous concept">&#8592;</a><a href="../index.html" style="color:#F2F3F5;text-decoration:none;padding:8px 12px;border-radius:999px;display:inline-block">All concepts</a><span style="padding:8px 12px;border-radius:999px;background:#FF4438;color:#0C0D0F;font-weight:700">B &#183; Lane Lines</span><a href="home-c.html" style="color:#F2F3F5;text-decoration:none;padding:8px 12px;border-radius:999px;display:inline-block" aria-label="Next concept">&#8594;</a></nav>
+
+</body>
+</html>
