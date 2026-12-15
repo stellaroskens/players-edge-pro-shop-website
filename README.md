@@ -5,6 +5,8 @@ https://claude.ai/artifact/2Vtm8CE4XDszQC3Mpm9PJx
 
 **Review site:** `index.html` plus `concepts/` is a plain static site showing all four homepages as real, animated web pages, with the logos, signage and shop cleanup. It's ready for Netlify (settings in `netlify.toml`) and also opens straight from disk. Search engines are told not to index it.
 
+Short links on Netlify, set in `_redirects`: `/a`, `/b`, `/c` and `/d` open the four homepages. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/a`. The short links only work on Netlify, not when the files are opened from disk.
+
 | Folder | What's in it |
 |---|---|
 | `concepts/` | The review site's pages: homepages A–D, logos, signage, shop cleanup, and homepage thumbnails |
