@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Template for the social-share images and home-screen icons. Rendered by source/site/og.js. -->
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Barlow:ital,wght@0,600;1,800&display=swap">
 <style>
   html, body { margin: 0; }
   .og { width: 1200px; height: 630px; position: relative; overflow: hidden; font-family: Inter, sans-serif; }
@@ -33,7 +33,18 @@
   .c .foot { position: absolute; left: 64px; bottom: 56px; display: flex; align-items: center; gap: 16px; }
   .c .name { font: 800 28px 'Bricolage Grotesque', sans-serif; letter-spacing: -.01em; }
   .c .sub { font: 600 13px Inter, sans-serif; letter-spacing: .2em; color: #555B64; margin-top: 2px; }
+  .k { background: #121110 url('../../assets/img/classic-lane-1200.webp') 60% 45% / cover; color: #F7F2E8; }
+  .k .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,17,16,.95) 0%, rgba(18,17,16,.75) 45%, rgba(18,17,16,.15) 75%); }
+  .k .ball { position: absolute; right: -40px; top: 40px; width: 520px; height: 520px; }
+  .k .copy { position: absolute; left: 64px; top: 78px; }
+  .k .eyebrow { font: 600 17px Barlow, sans-serif; letter-spacing: .2em; color: #CFC6B8; display: flex; align-items: center; gap: 14px; }
+  .k .eyebrow::before { content: ''; width: 30px; height: 3px; background: #C8102E; }
+  .k h1 { font: italic 800 132px/.9 Barlow, sans-serif; letter-spacing: -.02em; margin: 26px 0 0; color: #fff; }
+  .k h1 span { position: relative; display: inline-block; }
+  .k h1 svg { position: absolute; left: -8%; bottom: -.16em; width: 122%; height: .36em; fill: #C8102E; }
+  .k .logo { position: absolute; left: 64px; bottom: 52px; width: 300px; }
   .icon { width: 180px; height: 180px; display: grid; place-items: center; }
+  .icon.k { background: #F3EBDD; }
   .icon.p { background: #0C0D0F; } .icon.c { background: #F4F4F5; }
 </style></head>
 <body>
@@ -55,6 +66,14 @@
 </div>
 <div class="icon p" id="icon-precision"><svg viewBox="0 0 100 100" width="132" height="132"><path d="M46.2 6.2A44 44 0 1 0 93.8 53.8Z" fill="#4A5058"/><line x1="56.8" y1="6.9" x2="93.1" y2="43.2" stroke="#C6F432" stroke-width="6"/><circle cx="33" cy="50" r="5" fill="#0C0D0F"/><circle cx="46" cy="56" r="5" fill="#0C0D0F"/><circle cx="40" cy="75" r="5.8" fill="#0C0D0F"/></svg></div>
 <div class="icon c" id="icon-coach"></div>
+<div class="og k" id="og-classic">
+  <div class="shade"></div>
+  <img class="ball" src="../../assets/img/classic-ball-700.webp" alt="">
+  <div class="copy"><div class="eyebrow">PRO SHOP · INSIDE LINN LANES</div>
+  <h1>Find your<br><span>fit.<svg viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M2 30 C 76 38, 196 24, 298 2 C 226 34, 104 54, 2 30Z"/></svg></span></h1></div>
+  <img class="logo" src="../../logos/logo-6-script-ball-light.svg" alt="">
+</div>
+<div class="icon k" id="icon-classic"><img src="../../logos/logo-6-ball-mark.svg" width="140" height="140" alt=""></div>
 <script>
   var dots = [[20,22],[40,22],[60,22],[80,22],[30,40],[50,40],[70,40],[40,58],[60,58],[50,76]];
   function deck(size) {

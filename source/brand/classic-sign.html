@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Direction 3 (Classic) brand mockup: the pro-shop sign over the shop window inside Linn Lanes.
+     A cream panel in a black frame with Logo 6 (Script Ball) raised off it, three black gooseneck lamps, a warm LED strip,
+     and the shop's real (cleaned) ball-wall photo in the window, cropped to the balls so the vinyl covers the shelf labels. Rendered by source/brand/render.js at 1200x500 CSS px, 2x. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@700&display=swap">
+<style>
+  html, body { margin: 0; }
+  .scene { position: relative; width: 1200px; height: 500px; overflow: hidden; background: #121110; font-family: Barlow, sans-serif; }
+  /* fascia wall: near-black panels with faint seams and grain */
+  .fascia { position: absolute; inset: 0 0 196px 0; background: linear-gradient(180deg, #0A0A0A 0, #161514 26px, #1C1B19 60%, #171615 100%); }
+  .fascia::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 239px, rgba(0,0,0,.5) 239px 240px, rgba(255,255,255,.03) 240px 241px); }
+  .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"); }
+  .wash { position: absolute; inset: 0 0 196px 0; background:
+      radial-gradient(170px 220px at 330px 40px, rgba(255,236,210,.16), transparent 70%),
+      radial-gradient(170px 220px at 600px 40px, rgba(255,236,210,.16), transparent 70%),
+      radial-gradient(170px 220px at 870px 40px, rgba(255,236,210,.16), transparent 70%); }
+
+  /* the sign: a black frame around a cream panel, on stand-offs */
+  .frame { position: absolute; left: 120px; top: 50px; width: 960px; height: 238px; border-radius: 5px;
+    background: linear-gradient(180deg, #2A2826 0%, #121110 40%, #0A0A09 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 3px 0 #050505, 0 22px 30px rgba(0,0,0,.65), 0 50px 70px rgba(0,0,0,.38); }
+  .panel { position: absolute; inset: 15px; border-radius: 2px;
+    background: linear-gradient(180deg, #F7F1E6 0%, #F1E9DB 55%, #E6DCCB 100%);
+    box-shadow: 0 2px 3px rgba(0,0,0,.55) inset, 0 0 0 1px rgba(0,0,0,.35) inset, 0 -1px 0 rgba(255,255,255,.12); }
+  .panel::before { content: ''; position: absolute; inset: 7px; border: 1.5px solid rgba(20,20,20,.16); border-radius: 1px; }   /* routed inner line */
+  .panel::after { content: ''; position: absolute; inset: 0; background:
+      radial-gradient(160px 200px at 195px 0, rgba(255,247,232,.7), transparent 75%),
+      radial-gradient(160px 200px at 465px 0, rgba(255,247,232,.7), transparent 75%),
+      radial-gradient(160px 200px at 735px 0, rgba(255,247,232,.7), transparent 75%),
+      linear-gradient(180deg, transparent 55%, rgba(60,40,20,.07)); }
+  /* the logo: dimensional letters and ball, about half an inch proud of the panel */
+  .logo { position: absolute; left: 50%; top: 50%; width: 750px; transform: translate(-50%, -51%); z-index: 1;
+    filter: drop-shadow(0 1px 0 #050505) drop-shadow(0 1px 0 #1d1d1d) drop-shadow(0 1px 0 #2a2a2a) drop-shadow(0 7px 7px rgba(40,25,10,.38)); }
+
+  .lamps { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .led { position: absolute; left: 0; right: 0; top: 302px; height: 4px; background: #FFE2BE; box-shadow: 0 0 10px 2px rgba(255,214,170,.6), 0 0 40px 8px rgba(255,200,150,.22); z-index: 2; }
+  .header-rail { position: absolute; left: 0; right: 0; top: 304px; height: 16px; background: linear-gradient(#1C1B1A, #0C0C0B); z-index: 1; }
+  .window { position: absolute; left: 0; right: 0; top: 320px; bottom: 0; background: #0E0E0D url('../../photos/wall-straight.jpg') center 69% / cover no-repeat; filter: saturate(1.05); }
+  .window::before { content: ''; position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(255,220,180,.08), transparent 30%),
+      linear-gradient(112deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 52%, rgba(255,255,255,.09) 60%, rgba(255,255,255,0) 72%),
+      linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 40%, rgba(0,0,0,.35)); }
+  .mullion { position: absolute; top: 320px; bottom: 0; width: 16px; background: linear-gradient(90deg, #090909, #282624 45%, #111110); box-shadow: 0 0 12px rgba(0,0,0,.6); z-index: 2; }
+  .vinyl { position: absolute; left: 0; right: 0; top: 450px; height: 32px; margin: 0; display: grid; grid-template-columns: repeat(3, 400px); align-items: center; justify-items: center; z-index: 1;
+    background: rgba(244,237,225,.9); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset; font: 700 15px/1 Barlow, sans-serif; letter-spacing: .3em; color: #151413; }
+  /* one word per pane, so no letter is ever hidden behind a mullion */
+  .vinyl span::before, .vinyl span::after { content: '\2022'; color: #C8102E; padding: 0 .55em 0 .25em; }
+  .vinyl span::after { padding: 0 0 0 .55em; }
+  .vignette { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(120% 95% at 50% 40%, transparent 55%, rgba(0,0,0,.55)); }
+</style></head>
+<body>
+<div class="scene" id="scene">
+  <div class="fascia"></div><div class="grain"></div><div class="wash"></div>
+
+  <div class="frame"><div class="panel"><img class="logo" src="../../logos/logo-6-script-ball.svg" alt=""></div></div>
+
+  <svg class="lamps" viewBox="0 0 1200 500" aria-hidden="true">
+    <defs>
+      <linearGradient id="arm" x1="0" x2="1"><stop offset="0" stop-color="#070707"/><stop offset=".5" stop-color="#363431"/><stop offset="1" stop-color="#070707"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050505"/><stop offset=".45" stop-color="#33312E"/><stop offset="1" stop-color="#080808"/></linearGradient>
+      <radialGradient id="lens" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFBF2"/><stop offset=".6" stop-color="#FFE9C7"/><stop offset="1" stop-color="#FFD08A" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="lamp">
+      <path d="M330 0 V14 C330 26, 330 26, 318 32" fill="none" stroke="url(#arm)" stroke-width="7" stroke-linecap="round"/>
+      <rect x="318" y="-2" width="24" height="7" rx="2" fill="#070707"/>
+      <path d="M296 26 L336 26 L344 44 L288 44 Z" fill="url(#shade)"/>
+      <ellipse cx="316" cy="45" rx="28" ry="5" fill="url(#lens)"/>
+      <ellipse cx="316" cy="50" rx="40" ry="10" fill="#FFE9C7" opacity=".16"/>
+    </g>
+    <use href="#lamp" x="270"/><use href="#lamp" x="540"/>
+  </svg>
+
+  <div class="led"></div><div class="header-rail"></div>
+  <div class="window"></div>
+  <div class="mullion" style="left:-4px"></div><div class="mullion" style="left:392px"></div><div class="mullion" style="left:792px"></div><div class="mullion" style="right:-4px"></div>
+  <p class="vinyl"><span>BALL FITTING</span><span>DRILLING</span><span>ONE-ON-ONE COACHING</span></p>
+  <div class="vignette"></div>
+</div>
+</body></html>

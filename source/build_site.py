@@ -33,7 +33,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 # Short links for the pitch, e.g. players-edge-concepts.netlify.app/a
 # 302 (temporary) so they can point somewhere else later, and so the browser lands on the real page path
 # and every relative link (photos, prev/next buttons) keeps working.
-SHORT = [('/1', 'precision/'), ('/2', 'coach/'), ('/a', 'concepts/home-a.html'), ('/b', 'concepts/home-b.html'), ('/c', 'concepts/home-c.html'),
+SHORT = [('/1', 'precision/'), ('/2', 'coach/'), ('/3', 'classic/'), ('/a', 'concepts/home-a.html'), ('/b', 'concepts/home-b.html'), ('/c', 'concepts/home-c.html'),
          ('/d', 'concepts/home-d.html'), ('/logo', 'concepts/logos.html'), ('/signs', 'concepts/signage.html'),
          ('/shop', 'concepts/shop-cleanup.html'), ('/brand', 'concepts/brand.html')]
 
@@ -134,7 +134,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02}h2{font-size:clamp(24px,3vw,3
 .card{display:flex;flex-direction:column;background:var(--ch);border:1px solid #23262B;border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s}
 a.card:hover{transform:translateY(-3px);border-color:#3A3F46}
 .card img{display:block;width:100%;height:auto;background:#000}
-.card .body{padding:18px 20px 22px}.card p{margin:6px 0 0;color:#B5B9C0;font-size:15px}
+.card .body{padding:18px 20px 22px}.card h2{font-size:1.17em;margin:0}.card p{margin:6px 0 0;color:#B5B9C0;font-size:15px}
 .tag{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;padding:6px 9px;border-radius:4px;color:var(--bk)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -167,7 +167,15 @@ def shell(title, body, depth=0):
 </html>
 '''
 
-SITES = [  # dir, number, name, accent, thumb, blurb
+def tag_style(bg):
+    """Tag background plus white text when the colour is too dark for the default black text (WCAG contrast)."""
+    lin = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(int(bg[i:i + 2], 16) / 255) for i in (1, 3, 5))
+    return f'background:{bg}' + (';color:#fff' if 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.18 else '')
+
+SITES = [  # dir, number, name, accent, thumb, blurb (listed first = shown first)
+    ('classic', 3, 'Classic', '#C8102E', 'site-classic',
+     'Cream, black and ball red, with Logo 6 (Script Ball), from the red-ball brand board. Bold and classic: “Find your fit.” A glossy red ball rolls in over the lane.'),
     ('precision', 1, 'Precision', '#C6F432', 'site-precision',
      'Black, graphite and volt green, with Logo 1 (Edge Ball). Technical and confident: measured details, a hook line that draws itself, a ball that rolls in.'),
     ('coach', 2, 'Coach’s Corner', '#FF8A1F', 'site-coach',
@@ -179,7 +187,7 @@ SITE_PAGES = [('index.html', 'Home'), ('starter-set.html', 'Starter Set'), ('les
 def hub():
     sites = ''.join(
         f'<article class="card site"><a href="{d}/index.html" class="site-img"><img src="concepts/thumbs/{th}.jpg" alt="Direction {n}, {html.escape(name)}: home page" width="1440" height="900" loading="lazy"></a>'
-        f'<div class="body"><div class="row"><h3><a href="{d}/index.html" style="text-decoration:none">Direction {n} &#183; {html.escape(name)}</a></h3><span class="tag" style="background:{acc}">/{n}</span></div>'
+        f'<div class="body"><div class="row"><h3><a href="{d}/index.html" style="text-decoration:none">Direction {n} &#183; {html.escape(name)}</a></h3><span class="tag" style="{tag_style(acc)}">/{n}</span></div>'
         f'<p>{html.escape(blurb)}</p><div class="links">'
         + ''.join(f'<a class="btn" href="{d}/{f}">{l}</a>' for f, l in SITE_PAGES) + '</div></div></article>'
         for d, n, name, acc, th, blurb in SITES)
@@ -187,26 +195,26 @@ def hub():
         f'<a class="card" href="concepts/{slug}.html"><img src="concepts/thumbs/{slug}.jpg" alt="Homepage {letter}, {html.escape(name)}: opening screen" width="1440" height="900" loading="lazy">'
         f'<div class="body"><div class="row"><h3>Homepage {letter} &#183; {html.escape(name)}</h3><span class="tag" style="background:{acc}">/{letter.lower()}</span></div><p>{html.escape(blurb)}</p></div></a>'
         for slug, _, letter, name, acc, _, blurb in HOMES)
-    more = [('concepts/logos.html', 'logos/logo-1-board@2x.png', 'Logos (5)', 'Five marks for Players Edge Pro Shop, each with light, one-colour and small-size versions.'),
+    more = [('concepts/logos.html', 'logos/logo-6-board@2x.png', 'Logos (6)', 'Six marks for Players Edge Pro Shop, each with light, one-colour and small-size versions. Logo 6 (Script Ball) goes with Direction 3.'),
             ('concepts/signage.html', 'mockups/door-window-after.jpg', 'Door &amp; window ads', 'Window cling, door poster, front-desk poster, hours card, door lettering, and the before/after photo.'),
             ('concepts/shop-cleanup.html', 'mockups/shop-cleanup-board.png', 'Shop cleanup', 'Same fixtures, same layout, less clutter: the ball wall plan and a zone-by-zone checklist.')]
     short_of = {'concepts/' + t.split('/')[-1]: k for k, t in SHORT}
-    brand = ('<a class="card" href="concepts/brand.html" style="grid-column:1/-1"><img src="mockups/coach-brand-board.jpg" '
-             'alt="Coach&#8217;s Corner brand in use: the shop sign over the window, an embroidered cap and the homepage on a laptop" width="2400" height="2006" loading="lazy">'
-             '<div class="body"><div class="row"><h3>Coach&#8217;s Corner &#183; brand in use</h3><span class="tag" style="background:#FF8A1F">/brand</span></div>'
-             '<p>Direction 2&#8217;s Pocket Deck logo out in the world: the sign over the shop window, an embroidered trucker cap, and the new homepage on a laptop.</p></div></a>')
+    brand = ('<a class="card" href="concepts/brand.html" style="grid-column:1/-1"><img src="mockups/classic-brand-board.jpg" '
+             'alt="Direction 3 brand in use: the cream and black shop sign over the window, an embroidered black trucker cap and the homepage on a laptop" width="2400" height="2006" loading="lazy">'
+             '<div class="body"><div class="row"><h3>Classic &#183; brand in use</h3><span class="tag" style="background:#C8102E;color:#fff">/brand</span></div>'
+             '<p>Direction 3&#8217;s Script Ball logo out in the world: the cream sign in its black frame over the shop window, a black trucker cap embroidered in cream and red, and the new homepage on a laptop.</p></div></a>')
     more_html = ''.join(f'<a class="card" href="{h}"><img src="{im}" alt="" loading="lazy"><div class="body"><div class="row"><h3>{t}</h3><span class="tag" style="background:#E9EAEC">{short_of[h]}</span></div><p>{d}</p></div></a>' for h, im, t, d in more)
     body = f'''<p class="eyebrow">PLAYERS EDGE PRO SHOP &#183; DESIGN CONCEPTS</p>
 <h1>A pro shop that welcomes brand-new bowlers.</h1>
-<p class="lede">Two complete website directions, each with seven pages: Home, the New Bowler Starter Set (with a set builder), one-on-one Lessons, Services, a Gear guide, Meet Aaron, and Visit &amp; book with a request form. Every page works on a phone; try both.</p>
+<p class="lede">Three complete website directions, each with seven pages: Home, the New Bowler Starter Set (with a set builder), one-on-one Lessons, Services, a Gear guide, Meet Aaron, and Visit &amp; book with a request form. Every page works on a phone. Direction 3, Classic, is the newest and is built from the red-ball brand board.</p>
 <span class="draft">{DRAFT.upper()}</span>
-<p class="lede" style="font-size:14px;color:var(--st)">Short links: add <strong style="color:var(--wh)">/1</strong> or <strong style="color:var(--wh)">/2</strong> to this site&#8217;s address to open a full site; <strong style="color:var(--wh)">/a</strong> to <strong style="color:var(--wh)">/d</strong> for the early homepages; <strong style="color:var(--wh)">/brand</strong> for the Coach&#8217;s Corner sign, cap and laptop; <strong style="color:var(--wh)">/logo</strong>, <strong style="color:var(--wh)">/signs</strong> and <strong style="color:var(--wh)">/shop</strong> for the rest.</p>
-<h2>Two directions, full sites</h2>
+<p class="lede" style="font-size:14px;color:var(--st)">Short links: add <strong style="color:var(--wh)">/3</strong>, <strong style="color:var(--wh)">/1</strong> or <strong style="color:var(--wh)">/2</strong> to this site&#8217;s address to open a full site; <strong style="color:var(--wh)">/a</strong> to <strong style="color:var(--wh)">/d</strong> for the early homepages; <strong style="color:var(--wh)">/brand</strong> for the Classic sign, cap and laptop; <strong style="color:var(--wh)">/logo</strong>, <strong style="color:var(--wh)">/signs</strong> and <strong style="color:var(--wh)">/shop</strong> for the rest.</p>
+<h2>Three directions, full sites</h2>
 <section class="grid">{sites}</section>
-<h2>Coach&#8217;s Corner brand in use</h2>
+<h2>Classic brand in use</h2>
 <section class="grid">{brand}</section>
 <h2>Early homepage concepts</h2>
-<p class="lede" style="margin:-6px 0 22px">The four first-round homepages. Precision grew from A and Coach&#8217;s Corner from C.</p>
+<p class="lede" style="margin:-6px 0 22px">The four first-round homepages. Precision grew from A and Coach&#8217;s Corner from C; Classic came later, from the red-ball brand board.</p>
 <section class="grid">{homes}</section>
 <h2>Brand, signage &amp; shop</h2>
 <section class="grid3">{more_html}</section>'''
@@ -215,7 +223,7 @@ def hub():
 def gallery(slug, title, intro, items):
     cards = ''.join(
         f'<figure class="card" style="margin:0"><a href="../{im}"><img src="../{im}" alt="{html.escape(alt)}" loading="lazy"></a>'
-        f'<figcaption class="body"><h3>{cap}</h3><p>{note}</p>'
+        f'<figcaption class="body"><h2>{cap}</h2><p>{note}</p>'
         + (f'<div class="links">' + ''.join(f'<a class="btn" href="../{u}" download>{l}</a>' for l, u in links) + '</div>' if links else '')
         + '</figcaption></figure>' for im, alt, cap, note, links in items)
     body = f'''<a class="back" href="../index.html">&#8592; All concepts</a>
@@ -226,7 +234,9 @@ def gallery(slug, title, intro, items):
 for i in range(len(HOMES)):
     convert(i)
 hub()
-gallery('logos', 'Logos', 'Five directions. Each board shows the primary lockup on black, the light version, a one-colour knockout, small-size tests and the palette.', [
+gallery('logos', 'Logos', 'Six directions. Each board shows the primary lockup on black, the light version, a one-colour knockout, small-size tests and the palette.', [
+    ('logos/logo-6-board@2x.png', 'Logo 6, Script Ball', 'Logo 6 &#183; Script Ball', 'A glossy red ball, a bold connected script, a red swoosh and PRO SHOP between red rules. The Direction 3 logo, from the red-ball brand board.',
+     [('Logo (SVG)', 'logos/logo-6-script-ball.svg'), ('On dark (SVG)', 'logos/logo-6-script-ball-light.svg'), ('One colour (SVG)', 'logos/logo-6-script-ball-1c.svg'), ('Ball mark (SVG)', 'logos/logo-6-ball-mark.svg')]),
     ('logos/logo-1-board@2x.png', 'Logo 1, Edge Ball', 'Logo 1 &#183; Edge Ball', 'A ball with one edge cut off. Pairs with Homepage A and the signage.', [('Mark (SVG)', 'logos/logo-1-edge-ball-mark.svg')]),
     ('logos/logo-2-board@2x.png', 'Logo 2, Pocket Deck', 'Logo 2 &#183; Pocket Deck', 'A 10-pin triangle with a hook into the pocket. Pairs with Homepage C.', [('Mark (SVG)', 'logos/logo-2-pocket-deck-mark.svg')]),
     ('logos/logo-3-board@2x.png', 'Logo 3, Lane Arrows', 'Logo 3 &#183; Lane Arrows', "The lane's target arrows. Pairs with Homepage B.", [('Mark (SVG)', 'logos/logo-3-lane-arrows-mark.svg')]),
@@ -241,11 +251,15 @@ gallery('signage', 'Door &amp; window ads', 'Placed into the real door photo wit
     ('signage/Sign-Services@2x.png', 'Front-desk services poster design', 'Front-desk poster &#183; 11 &#215; 17 in', 'For the Linn Lanes front desk, where people book.', [('Print PDF', 'signage/Sign-Services.pdf')]),
     ('signage/Sign-Hours@2x.png', 'Hours card design', 'Hours card &#183; 8.5 &#215; 11 in', 'Prints on an office printer.', [('Print PDF', 'signage/Sign-Hours.pdf')]),
 ])
-gallery('brand', 'Coach&#8217;s Corner &#183; brand in use', 'Direction 2&#8217;s Pocket Deck logo on the shop sign, an embroidered trucker cap and a laptop. These are 3D renders made from the logo files; the shop window shows the shop&#8217;s own cleaned-up photo, and the laptop shows the real Coach&#8217;s Corner homepage.', [
-    ('mockups/coach-brand-board.jpg', 'Brand board: the sign, the cap and the laptop together', 'The board', 'Sign, cap and website together, for the pitch.', [('Download (JPG)', 'mockups/coach-brand-board.jpg')]),
-    ('mockups/coach-brand-sign.jpg', 'The Players Edge Pro Shop sign over the shop window, lit by three gooseneck lamps', 'Shop sign', 'A light panel on stand-offs with dimensional charcoal letters and an amber hook, an amber LED strip under it, and one word of window vinyl per pane.', [('Download (JPG)', 'mockups/coach-brand-sign.jpg')]),
-    ('mockups/coach-brand-cap.jpg', 'A charcoal trucker cap with the logo embroidered in light gray and amber', 'Trucker cap', 'Charcoal front, light gray mesh back, amber sandwich brim. Raised embroidery in two thread colours.', [('Download (JPG)', 'mockups/coach-brand-cap.jpg')]),
-    ('mockups/coach-brand-laptop.jpg', 'A laptop on a maple lane showing the Coach&#8217;s Corner homepage', 'Website on a laptop', 'The real homepage, captured fresh from coach/index.html, on a laptop sitting on lane boards with the targeting arrows.', [('Download (JPG)', 'mockups/coach-brand-laptop.jpg')]),
+gallery('brand', 'Brand in use', 'Direction 3&#8217;s Script Ball logo on the shop sign, an embroidered trucker cap and a laptop. These are renders made from the logo files; the shop window shows the shop&#8217;s own cleaned-up photo, and the laptop shows the real Direction 3 homepage. The earlier Coach&#8217;s Corner set follows.', [
+    ('mockups/classic-brand-board.jpg', 'Direction 3 brand board: the sign, the cap and the laptop together', 'Classic &#183; the board', 'Sign, cap and website together, for the pitch.', [('Download (JPG)', 'mockups/classic-brand-board.jpg')]),
+    ('mockups/classic-brand-sign.jpg', 'The Players Edge Pro Shop sign, cream in a black frame, over the shop window, lit by three black gooseneck lamps', 'Classic &#183; shop sign', 'A cream panel in a black frame with the logo raised off it in black and red, a warm LED strip under it, and one word of cream window vinyl per pane.', [('Download (JPG)', 'mockups/classic-brand-sign.jpg')]),
+    ('mockups/classic-brand-cap.jpg', 'A black trucker cap with the logo embroidered in cream and red', 'Classic &#183; trucker cap', 'Black front, warm gray mesh back, red sandwich brim. Cream script and PRO SHOP, red ball, swoosh and rules in raised embroidery.', [('Download (JPG)', 'mockups/classic-brand-cap.jpg')]),
+    ('mockups/classic-brand-laptop.jpg', 'A laptop on a maple lane showing the Direction 3 homepage, Find your fit', 'Classic &#183; website on a laptop', 'The real homepage, captured fresh from classic/index.html, on a laptop sitting on lane boards.', [('Download (JPG)', 'mockups/classic-brand-laptop.jpg')]),
+    ('mockups/coach-brand-board.jpg', 'Earlier round: the Coach&#8217;s Corner sign, cap and laptop together', 'Earlier &#183; Coach&#8217;s Corner board', 'The first brand-in-use set, for Direction 2.', [('Download (JPG)', 'mockups/coach-brand-board.jpg')]),
+    ('mockups/coach-brand-sign.jpg', 'The Players Edge Pro Shop sign over the shop window, lit by three gooseneck lamps', 'Earlier &#183; Coach&#8217;s Corner sign', 'A light panel on stand-offs with dimensional charcoal letters and an amber hook, an amber LED strip under it, and one word of window vinyl per pane.', [('Download (JPG)', 'mockups/coach-brand-sign.jpg')]),
+    ('mockups/coach-brand-cap.jpg', 'A charcoal trucker cap with the logo embroidered in light gray and amber', 'Earlier &#183; Coach&#8217;s Corner cap', 'Charcoal front, light gray mesh back, amber sandwich brim. Raised embroidery in two thread colours.', [('Download (JPG)', 'mockups/coach-brand-cap.jpg')]),
+    ('mockups/coach-brand-laptop.jpg', 'A laptop on a maple lane showing the Coach&#8217;s Corner homepage', 'Earlier &#183; Coach&#8217;s Corner laptop', 'The real homepage, captured fresh from coach/index.html, on a laptop sitting on lane boards with the targeting arrows.', [('Download (JPG)', 'mockups/coach-brand-laptop.jpg')]),
 ])
 gallery('shop-cleanup', 'Shop cleanup', 'Nothing bolted down moves. The "after" is an illustration of the same fixtures in the same positions.', [
     ('mockups/shop-cleanup-board.png', 'Shop cleanup plan: ball wall before and after, zone checklist', 'Same layout, less clutter', 'Ball wall before/after, six moves, and a zone-by-zone checklist.', []),
@@ -254,7 +268,7 @@ def not_found():
     body = '''<p class="eyebrow">404 &#183; PAGE NOT FOUND</p>
 <h1>That page rolled into the gutter.</h1>
 <p class="lede">The link may be old or mistyped. Try one of these instead.</p>
-<div class="links" style="margin-top:28px"><a class="btn" href="/">All concepts</a><a class="btn" href="/precision/">Direction 1 &#183; Precision</a><a class="btn" href="/coach/">Direction 2 &#183; Coach&#8217;s Corner</a></div>'''
+<div class="links" style="margin-top:28px"><a class="btn" href="/">All concepts</a><a class="btn" href="/classic/">Direction 3 &#183; Classic</a><a class="btn" href="/precision/">Direction 1 &#183; Precision</a><a class="btn" href="/coach/">Direction 2 &#183; Coach&#8217;s Corner</a></div>'''
     page = shell('Page not found — Players Edge Pro Shop', body).replace('href="logos/', 'href="/logos/')
     open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(page)
 

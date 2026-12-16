@@ -1,6 +1,7 @@
-# Builds the two full design directions as static, multi-page sites:
+# Builds the full design directions as static, multi-page sites:
 #   precision/  Direction 1: Precision (dark, volt)        pairs with Logo 1, Edge Ball
 #   coach/      Direction 2: Coach's Corner (light, amber) pairs with Logo 2, Pocket Deck
+#   classic/    Direction 3: Classic (cream, black, red)   pairs with Logo 6, Script Ball (from the client's chosen brand board)
 # usage (from the repo root): python3 -I source/site/make_images.py && python3 -I source/site/build.py
 # Plain HTML + CSS + one small JS file. Works on Netlify (form included), GitHub Pages, or from disk.
 import os, json, html
@@ -24,12 +25,17 @@ THEMES = {
     'precision': dict(
         dir='precision', name='Precision', num=1, accent='#C6F432', theme_color='#0C0D0F', scheme='dark',
         fonts='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap',
-        cta='Book a fitting', form='booking-precision', other='coach', icon='../logos/logo-1-edge-ball-mark.svg'),
+        cta='Book a fitting', form='booking-precision', icon='../logos/logo-1-edge-ball-mark.svg'),
     'coach': dict(
         dir='coach', name='Coach’s Corner', num=2, accent='#FF8A1F', theme_color='#F4F4F5', scheme='light',
         fonts='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap',
-        cta='Book my first hour', form='booking-coach', other='precision', icon='../logos/logo-2-pocket-deck-mark.svg'),
+        cta='Book my first hour', form='booking-coach', icon='../logos/logo-2-pocket-deck-mark.svg'),
+    'classic': dict(
+        dir='classic', name='Classic', num=3, accent='#C8102E', theme_color='#F4EDE1', scheme='light',
+        fonts='https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap',
+        cta='Book a fitting', form='booking-classic', icon='../logos/logo-6-ball-mark.svg'),
 }
+SCRIPT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'script-logo.json')))   # Logo 6 outlines, from source/brand/script_logo.py
 NAV = [('starter-set.html', 'Starter Set'), ('lessons.html', 'Lessons'), ('services.html', 'Services'),
        ('gear-guide.html', 'Gear guide'), ('about.html', 'Meet Aaron'), ('visit.html', 'Visit & book')]
 
@@ -45,7 +51,19 @@ def deck_mark(size, pin='#2E3238', acc='#FF8A1F', cls=''):
     return (f'<svg class="{cls}" viewBox="0 0 100 100" width="{size}" height="{size}" aria-hidden="true" focusable="false">{dots}'
             f'<path class="deck-hook" d="M94 99 C 97 84, 80 72, 58 68" fill="none" stroke="{acc}" stroke-width="7" stroke-linecap="round"/></svg>')
 
+def script_lockup(light=False, uid='hd', cls='lockup-script'):
+    """Logo 6: red ball, "Players Edge" script, red swoosh and PRO SHOP, as inline outlines (no font download)."""
+    ink = '#F3EBDD' if light else '#141414'
+    rules = ''.join(f'<rect x="{x}" y="{y - t / 2}" width="{w}" height="{t}" rx="{t / 2}" fill="#C8102E"/>' for x, y, w, t in SCRIPT['rules'])
+    ball = SCRIPT['ball_svg'].replace('pe-', uid + '-').replace('stroke="#141414"', f'stroke="{"#0B0B0C" if light else "#141414"}"')
+    return (f'<svg class="{cls}" viewBox="{SCRIPT["viewBox"]}" aria-hidden="true" focusable="false">'
+            f'<path class="lk-swoosh" d="{SCRIPT["swoosh"]}" fill="#C8102E"/>{ball}'
+            f'<path d="{SCRIPT["script"]}" fill="{ink}" stroke="{ink}" stroke-width="{SCRIPT["heft"]}" stroke-linejoin="round"/>'
+            f'<path d="{SCRIPT["proshop"]}" transform="translate({SCRIPT["proshop_dx"]} {SCRIPT["proshop_base"]})" fill="{ink}"/>{rules}</svg>')
+
 def lockup(t, light=False):
+    if t['dir'] == 'classic':
+        return f'<span class="lockup">{script_lockup(light, "ft" if light else "hd")}<span class="sr-only">Players Edge Pro Shop</span></span>'
     if t['dir'] == 'precision':
         return (f'<span class="lockup">{edge_mark(34)}<span class="lockup-text"><span class="lockup-name">PLAYERS EDGE</span>'
                 f'<span class="lockup-sub">PRO SHOP</span></span></span>')
@@ -229,7 +247,7 @@ def ld_json():
 
 # ------------------------------------------------------------------ page shell
 def page(t, fname, title, desc, main, ld=False):
-    other = THEMES[t['other']]
+    others = [o for o in THEMES.values() if o['dir'] != t['dir']]
     full_title = title if fname == 'index.html' else f'{title} · Players Edge Pro Shop'
     og_img = (SITE_URL + f'/assets/og/{t["dir"]}.jpg') if SITE_URL else f'../assets/og/{t["dir"]}.jpg'
     nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{l.replace("&", "&amp;")}</a></li>' for h, l in NAV)
@@ -261,8 +279,8 @@ def page(t, fname, title, desc, main, ld=False):
 </head>
 <body class="theme-{t['dir']} page-{fname[:-5]}">
 <a class="skip" href="#main">Skip to content</a>
-<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · Direction {t['num']} of 2: {t['name']}</p>
-<p class="concept-links"><a href="../{other['dir']}/{fname}">See this page in {other['name']}</a><a href="../index.html">All concepts</a></p></div></aside>
+<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · Direction {t['num']} of {len(THEMES)}: {t['name']}</p>
+<p class="concept-links"><span class="concept-see">See this page in</span>{''.join(f'<a href="../{o["dir"]}/{fname}">{o["name"]}</a>' for o in others)}<a href="../index.html">All concepts</a></p></div></aside>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="index.html">{lockup(t)}<span class="sr-only">, home</span></a>
@@ -511,6 +529,85 @@ def home_coach(t):
 {visit_block(t)}
 </div></div></section>'''
 
+def home_classic(t):
+    """Direction 3: built from the client's chosen brand board. Dark lane hero, the red ball rolls in, 'Find your fit.'"""
+    swoosh = ('<svg class="swoosh" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+              '<path d="M2 30 C 76 38, 196 24, 298 2 C 226 34, 104 54, 2 30Z"/></svg>')
+    ball = ('<picture><source type="image/webp" srcset="../assets/img/classic-ball-700.webp 700w, ../assets/img/classic-ball-1400.webp 1400w" '
+            'sizes="(min-width: 900px) 44vw, 86vw"><img src="../assets/img/classic-ball-1400.webp" alt="" width="1400" height="1400" fetchpriority="high" decoding="async"></picture>')
+    steps = [('Measure', 'Span, pitch and grip, taken with the same gauges used for league and tournament bowlers.'),
+             ('Choose', 'A ball that suits how you bowl today, explained in plain English. Not the priciest one on the wall.'),
+             ('Drill', 'Laid out and drilled to your measurements, right here in the shop.'),
+             ('Bowl', 'Out on the lanes together, so the new ball feels like yours from the first frame.')]
+    steps_html = ''.join(f'<li class="step-card" data-reveal style="--i:{i}"><span class="step-num">{i + 1}</span><h3 class="h3">{n}</h3><p>{d}</p></li>' for i, (n, d) in enumerate(steps))
+    svc_cards = [('drill-press', 'The drill press in the shop', 'Fitting &amp; drilling', 'Measured to your hand, drilled in-house.'),
+                 ('drill-bits', 'Drill bits sorted by size', 'Plugs, redrills &amp; inserts', 'Make the ball you already have fit again.'),
+                 ('bench', 'Bowling balls on the work bench', 'Surface &amp; care', 'Sanding, polishing and a cleaning routine.')]
+    svc_html = ''.join(f'<a class="photo-card" href="services.html" data-reveal style="--i:{i}"><div class="photo-card-media">{pic(p, a, "(min-width: 1100px) 30vw, 100vw")}</div>'
+                       f'<div class="photo-card-body"><h3 class="h3">{n}</h3><p>{d}</p><span class="path-link">See services{ARROW}</span></div></a>' for i, (p, a, n, d) in enumerate(svc_cards))
+    return f'''<section class="hero">
+<div class="hero-bg" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/img/classic-lane-1200.webp 1200w, ../assets/img/classic-lane-2400.webp 2400w" sizes="100vw">
+<img src="../assets/img/classic-lane-2400.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async"></picture></div>
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow rise">Pro shop · inside Linn Lanes, Lebanon</p>
+<h1 class="display hero-title">{words('Find your')}<br class="br-wide"> <span class="mask mask-hl"><span class="hl" style="--w:2">fit.{swoosh}</span></span></h1>
+<p class="lede rise" style="--d:.6s">Brand-new to bowling or ten seasons into league night, it starts with a ball that fits your hand. Aaron Heintzman, a lifelong bowler, measures, drills and coaches one-on-one, by appointment.</p>
+<div class="actions rise" style="--d:.72s">{btn('visit.html#book', 'Book a fitting')}{btn('starter-set.html', 'New? See the Starter Set', 'ghost', False)}</div>
+<ul class="trust rise" style="--d:.84s"><li>IBPSIA certified</li><li>Storm VIP Shop · 2025</li><li>In-house drilling</li></ul>
+</div>
+<div class="hero-ball" aria-hidden="true">
+<span class="ball-shadow"></span>
+<div class="ball-refl"><div class="ball-flip"><div class="ball-roll">{ball}</div></div></div>
+<div class="ball-roll">{ball}</div>
+</div>
+</div>
+<div class="hero-foot"><div class="wrap">{status_pill('status-hero')}<p class="hero-note">{icon('hour', 22)} One-hour sessions · one-on-one · new bowlers welcome</p></div></div>
+</section>
+
+<section class="section" id="starter"><div class="wrap">
+<div class="starter-card">
+{head('', 'The featured package', 'The New Bowler Starter Set', 'Everything you need for your first night: fitted, explained and ready to bowl. Pricing is walked through at the fitting, before anything is drilled.')}
+{set_grid()}
+<div class="set-foot" data-reveal><p>Already have shoes or a bag? The set can be adjusted.</p>{btn('starter-set.html#build', 'Build your set')}</div>
+</div>
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+{head('', 'Where are you starting?', 'Every bowler starts somewhere.', 'Pick the one that sounds like you. There’s no wrong answer.')}
+{paths_html()}
+</div></section>
+
+<section class="section section-dark"><div class="wrap">
+{head('', 'How a fitting works', 'Four steps to a ball that’s yours.', 'About an hour, start to finish, with Aaron the whole way.')}
+<ol class="steps-grid">{steps_html}</ol>
+<div class="set-foot" data-reveal><p>Every fitting is by appointment, so the time is yours.</p>{btn('visit.html?need=drilling#book', 'Book a fitting')}</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<div class="split-media" data-reveal>{portrait()}</div>
+<div class="split-copy">{head('', 'Meet Aaron', 'A lifelong bowler, here to help you bowl better.')}
+<p class="body-lg" data-reveal>Aaron Heintzman runs Players Edge Pro Shop inside Linn Lanes. He’s IBPSIA-trained in pro shop technical work, and the shop is a Storm VIP Shop member for 2025.</p>
+<p class="body-lg" data-reveal>He’d rather help you love this game than sell you the fanciest ball on the wall. First-timers are some of his favorite people to fit.</p>
+<ul class="creds" data-reveal><li>{CHECK}IBPSIA Pro Shop Technical Training certified</li><li>{CHECK}Storm VIP Shop member, 2025</li><li>{CHECK}One-on-one coaching for every level</li></ul>
+<div class="actions" data-reveal>{btn('about.html', 'More about Aaron', 'ghost')}</div></div>
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+{head('', 'Already bowling?', 'The shop has you covered.', 'Fitting, drilling and the small adjustments that make a ball feel like yours, done right here at Linn Lanes.')}
+<div class="photo-cards">{svc_html}</div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+{head('', 'Questions', 'New-bowler questions, answered.')}
+{faq_html(FAQ[:4])}
+</div></section>
+
+<section class="section section-dark" id="visit"><div class="wrap">
+{head('', 'Visit &amp; book', 'Come find us at Linn Lanes.', 'Walk-ins are welcome during open hours. For a fitting or a first hour, call ahead so Aaron can set the time aside.')}
+{visit_block(t)}
+</div></section>'''
+
 # ================================================================== inner pages (shared content, themed by CSS)
 def starter_page(t):
     how = [('Book', 'Call, schedule at the front desk, or send a request online.'),
@@ -687,7 +784,7 @@ for key, t in THEMES.items():
     for fname, spec, desc, ld in PAGES:
         if spec is None:
             title = 'Players Edge Pro Shop · Bowling pro shop inside Linn Lanes, Lebanon OR'
-            main = home_precision(t) if key == 'precision' else home_coach(t)
+            main = {'precision': home_precision, 'coach': home_coach, 'classic': home_classic}[key](t)
         else:
             title, fn = spec
             main = fn(t)

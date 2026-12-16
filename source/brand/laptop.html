@@ -1,6 +1,7 @@
 <!doctype html>
-<!-- Coach's Corner brand mockup: a space-gray laptop on a maple lane approach, showing the real Coach's Corner homepage.
-     The screen image (screen-coach.png) is a fresh capture of coach/index.html that source/brand/render.js serves to this page.
+<!-- Brand mockup: a space-gray laptop on a maple lane approach, showing a real homepage.
+     ?site=coach (default) or ?site=classic picks the screen: screen-<site>.png, a fresh capture of <site>/index.html
+     that source/brand/render.js serves to this page.
      Rendered at 595x495 CSS px, 2x. -->
 <html lang="en"><head><meta charset="utf-8">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
@@ -128,7 +129,8 @@ const bezel = new THREE.Mesh(new RoundedBoxGeometry(LW - 0.04, LIDH - 0.04, 0.00
   new THREE.MeshStandardMaterial({ color: 0x0a0b0d, roughness: 0.12, metalness: 0 }));
 bezel.position.set(0, LIDH / 2, 0.001); hinge.add(bezel);
 const SW = LW - 0.2, SH = SW / 1.6;
-const screenTex = await new THREE.TextureLoader().loadAsync('screen-coach.png');
+const SITE = new URLSearchParams(location.search).get('site') || 'coach';
+const screenTex = await new THREE.TextureLoader().loadAsync(`screen-${SITE}.png`);
 screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.anisotropy = aniso;
 const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
 const SY = LIDH - 0.09 - SH / 2; screen.position.set(0, SY, 0.0035); hinge.add(screen);

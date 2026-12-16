@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..', '..');
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.goto('file://' + path.join(__dirname, 'og.html'), { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  for (const d of ['precision', 'coach']) {
+  for (const d of ['precision', 'coach', 'classic']) {
     await page.locator('#og-' + d).screenshot({ path: path.join(root, 'assets', 'og', d + '.jpg'), type: 'jpeg', quality: 86 });
     await page.locator('#icon-' + d).screenshot({ path: path.join(root, 'assets', 'icons', d + '-180.png') });
   }

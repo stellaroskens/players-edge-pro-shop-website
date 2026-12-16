@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Logo 6 board, in the same layout as logos 1-5: primary lockup on black, the light version, a one-colour knockout,
+     small-size tests and the palette. Rendered by source/brand/render.js (step "logo6") to logos/logo-6-board@2x.png. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+  html, body { margin: 0; }
+  #scene { width: 1000px; height: 700px; display: grid; grid-template-columns: 620px 380px; grid-template-rows: 260px 190px 250px; font-family: Inter, sans-serif; }
+  .main { grid-row: 1 / -1; background: #0F0E0D; color: #F3EBDD; position: relative; }
+  .main .t { position: absolute; left: 48px; top: 44px; font-weight: 600; letter-spacing: .18em; font-size: 15px; }
+  .main .r { position: absolute; right: 48px; top: 46px; font-size: 13px; color: #B5AC9F; }
+  .main img { position: absolute; left: 50%; top: 50%; width: 470px; transform: translate(-50%, -50%); }
+  .main .f { position: absolute; left: 48px; bottom: 44px; font-size: 13px; color: #B5AC9F; }
+  .light { background: #F3EBDD; display: grid; place-items: center; }
+  .light img { width: 300px; }
+  .one { background: #C8102E; position: relative; display: grid; place-items: center; }
+  .one img { width: 270px; filter: brightness(0) invert(1); }
+  .one span, .small > span { position: absolute; left: 16px; bottom: 12px; font-size: 12px; font-weight: 600; color: #fff; }
+  .low { background: #161514; color: #B5AC9F; padding: 22px 28px; display: grid; gap: 18px; font-size: 11.5px; }
+  .sizes { display: flex; align-items: flex-end; gap: 18px; }
+  .sizes figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  .sw { display: flex; gap: 12px; }
+  .sw div { display: grid; gap: 5px; }
+  .sw i { width: 68px; height: 38px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); }
+  .sw b { color: #F3EBDD; font-weight: 500; }
+</style></head>
+<body>
+<div id="scene">
+  <div class="main"><div class="t">LOGO 6 · SCRIPT BALL</div><div class="r">Primary lockup</div>
+    <img src="../../logos/logo-6-script-ball-light.svg" alt="">
+    <div class="f">Players Edge Pro Shop · Aaron Heintzman · Linn Lanes, Lebanon OR</div></div>
+  <div class="light"><img src="../../logos/logo-6-script-ball.svg" alt=""></div>
+  <div class="one"><img src="../../logos/logo-6-script-ball-1c.svg" alt=""><span>One-colour</span></div>
+  <div class="low">
+    <div class="sizes">
+      <figure><img src="../../logos/logo-6-ball-mark.svg" width="64" height="64" alt=""><figcaption>64px</figcaption></figure>
+      <figure><img src="../../logos/logo-6-ball-mark.svg" width="32" height="32" alt=""><figcaption>32px</figcaption></figure>
+      <figure><img src="../../logos/logo-6-ball-mark.svg" width="16" height="16" alt=""><figcaption>16px</figcaption></figure>
+      <figure><img src="../../logos/logo-6-script-ball.svg" width="120" alt="" style="background:#F3EBDD;padding:6px 8px;border-radius:4px"><figcaption>120px wide</figcaption></figure>
+    </div>
+    <div class="sw">
+      <div><i style="background:#141414"></i><b>Black</b>#141414</div>
+      <div><i style="background:#F3EBDD"></i><b>Cream</b>#F3EBDD</div>
+      <div><i style="background:#C8102E"></i><b>Ball red</b>#C8102E</div>
+      <div><i style="background:#7A0A16"></i><b>Deep red</b>#7A0A16</div>
+    </div>
+  </div>
+</div>
+<script>window.__ready = true;</script>
+</body></html>
