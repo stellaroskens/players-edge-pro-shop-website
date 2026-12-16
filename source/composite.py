@@ -1,5 +1,5 @@
 # Places the new window cling, door poster and door vinyl into the door photo (image 6).
-# usage: python3 -I composite.py PHOTO RENDER_DIR OUT_DIR
+# usage: python3 -I composite.py PHOTO RENDER_DIR OUT_DIR      (Classic signs: RENDER_DIR = signage/, after node source/render_signs.js)
 import sys, os
 import numpy as np, cv2
 
@@ -95,7 +95,8 @@ out = out * (1 - dm) + dl * dm
 MAT = [(1206, 432), (1879, 422), (1861, 1238), (1202, 1222)]
 mat_rect = [(0, 0), (672, 0), (672, 806), (0, 806)]
 Md = cv2.getPerspectiveTransform(np.float32(mat_rect), np.float32(MAT))
-vin = cv2.imread(os.path.join(rd, 'door-vinyl@2x.png'), cv2.IMREAD_UNCHANGED)
+vp = os.path.join(rd, 'door-vinyl@2x.png')
+vin = cv2.imread(vp if os.path.exists(vp) else os.path.join(rd, 'door-vinyl-lettering@2x.png'), cv2.IMREAD_UNCHANGED)   # render_print.js / render_signs.js names
 vw = 560; vh = vw * vin.shape[0] / vin.shape[1]
 cx, top = 336, -40 - vh                           # centred on the frame, ~1.5 in above it
 plane_q = np.float32([(cx - vw / 2, top), (cx + vw / 2, top), (cx + vw / 2, top + vh), (cx - vw / 2, top + vh)])

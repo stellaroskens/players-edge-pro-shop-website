@@ -2,6 +2,8 @@
 #   precision/  Direction 1: Precision (dark, volt)        pairs with Logo 1, Edge Ball
 #   coach/      Direction 2: Coach's Corner (light, amber) pairs with Logo 2, Pocket Deck
 #   classic/    Direction 3: Classic (cream, black, red)   pairs with Logo 6, Script Ball (from the client's chosen brand board)
+# Only the directions in PUBLISH are built. The client is shown Classic alone; the other two stay defined here and come back
+# by adding them to PUBLISH (their last built pages are in git at commit 0578a52).
 # usage (from the repo root): python3 -I source/site/make_images.py && python3 -I source/site/build.py
 # Plain HTML + CSS + one small JS file. Works on Netlify (form included), GitHub Pages, or from disk.
 import os, json, html
@@ -35,6 +37,7 @@ THEMES = {
         fonts='https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap',
         cta='Book a fitting', form='booking-classic', icon='../logos/logo-6-ball-mark.svg'),
 }
+PUBLISH = ['classic']   # directions to build, in concept-bar order; e.g. ['classic', 'precision', 'coach'] for all three
 SCRIPT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'script-logo.json')))   # Logo 6 outlines, from source/brand/script_logo.py
 NAV = [('starter-set.html', 'Starter Set'), ('lessons.html', 'Lessons'), ('services.html', 'Services'),
        ('gear-guide.html', 'Gear guide'), ('about.html', 'Meet Aaron'), ('visit.html', 'Visit & book')]
@@ -247,7 +250,7 @@ def ld_json():
 
 # ------------------------------------------------------------------ page shell
 def page(t, fname, title, desc, main, ld=False):
-    others = [o for o in THEMES.values() if o['dir'] != t['dir']]
+    others = [THEMES[k] for k in PUBLISH if k != t['dir']]
     full_title = title if fname == 'index.html' else f'{title} · Players Edge Pro Shop'
     og_img = (SITE_URL + f'/assets/og/{t["dir"]}.jpg') if SITE_URL else f'../assets/og/{t["dir"]}.jpg'
     nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{l.replace("&", "&amp;")}</a></li>' for h, l in NAV)
@@ -279,8 +282,8 @@ def page(t, fname, title, desc, main, ld=False):
 </head>
 <body class="theme-{t['dir']} page-{fname[:-5]}">
 <a class="skip" href="#main">Skip to content</a>
-<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · Direction {t['num']} of {len(THEMES)}: {t['name']}</p>
-<p class="concept-links"><span class="concept-see">See this page in</span>{''.join(f'<a href="../{o["dir"]}/{fname}">{o["name"]}</a>' for o in others)}<a href="../index.html">All concepts</a></p></div></aside>
+<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · {f"Direction {t['num']} of {len(PUBLISH)}: {t['name']}" if others else 'For review, not the live site yet'}</p>
+<p class="concept-links">{'<span class="concept-see">See this page in</span>' if others else ''}{''.join(f'<a href="../{o["dir"]}/{fname}">{o["name"]}</a>' for o in others)}<a href="../index.html">{'All concepts' if others else 'Logo, signs and more'}</a></p></div></aside>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="index.html">{lockup(t)}<span class="sr-only">, home</span></a>
@@ -778,7 +781,8 @@ PAGES = [
     ('thanks.html', ('Thanks', thanks_page), 'Your request was sent to Players Edge Pro Shop.', False),
 ]
 
-for key, t in THEMES.items():
+for key in PUBLISH:
+    t = THEMES[key]
     out = os.path.join(ROOT, t['dir'])
     os.makedirs(out, exist_ok=True)
     for fname, spec, desc, ld in PAGES:

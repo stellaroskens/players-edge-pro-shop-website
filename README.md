@@ -1,19 +1,23 @@
 # Players Edge Pro Shop: pitch kit
 
-Live canvas, with 4 pages (homepages, logos, door & window ads, shop cleanup):
+The first-round canvas (early homepages, logos, volt-green signs, shop cleanup), kept for reference:
 https://claude.ai/artifact/2Vtm8CE4XDszQC3Mpm9PJx
 
-**Review site:** `index.html` is the hub. It leads with the **three full website directions** (Direction 3, Classic, first), then the Classic brand board, the four early homepages, the logos, signage and shop cleanup. Everything is plain static HTML, ready for Netlify (settings in `netlify.toml`), and it also opens straight from disk. Search engines are told not to index it.
+**Review site:** `index.html` is the hub. It shows **one design, Classic** (`classic/`), then the brand mockups, the logo, the door and window signs and the shop refresh plan. Everything is plain static HTML, ready for Netlify (settings in `netlify.toml`), and it also opens straight from disk. Search engines are told not to index it.
 
-**The three full sites.** Directions 1 and 2 grew from homepages A and C. Direction 3 is built from the red-ball brand board the client picked (red glossy ball, bold script "Players Edge", red swoosh, cream sign in a black frame, black cap, "Find your fit." homepage):
+**Classic** is built from the red-ball brand board the client picked: red glossy ball, bold script "Players Edge", red swoosh, cream sign in a black frame, black cap, "Find your fit." homepage.
 
-| | Direction 3 · Classic (`classic/`) | Direction 1 · Precision (`precision/`) | Direction 2 · Coach's Corner (`coach/`) |
-|---|---|---|---|
-| Look | Cream, black and ball red (#C8102E); bold italic Barlow headlines, a cream header with a red rule, dark hero and bands | Black, graphite, volt green; sharp corners, mono labels | Light gray, charcoal, amber; rounded cards, pill buttons |
-| Logo | Logo 6, Script Ball | Logo 1, Edge Ball | Logo 2, Pocket Deck |
-| Opening animation | The blurred lane and pins settle in, "Find your fit." rises, a red swoosh draws under "fit.", a glossy red ball rolls in from the right and stops on its reflection | Headline rises word by word, photo wipes open, hook line draws, Span/Pitch/Grip callouts pop in, ball rolls in, service ticker | Headline rises word by word, amber underline draws under "Perfect.", three photos are dealt in, spinning "1:1" badge |
+- **Look:** cream, black and ball red (#C8102E); bold italic Barlow headlines, a cream header with a red rule, dark hero and bands.
+- **Logo:** Logo 6, Script Ball.
+- **Opening animation:** the blurred lane and pins settle in, "Find your fit." rises, a red swoosh draws under "fit.", and a glossy red ball rolls in from the right and stops on its reflection.
 
-Each has 7 pages plus a thank-you page: Home, Starter Set, Lessons, Services, Gear guide, Meet Aaron, Visit & book. Shared features:
+**The earlier options are saved, not lost.** Directions 1 (Precision, volt green) and 2 (Coach's Corner, amber), the four early homepages and the first five logos were taken off the review site so Aaron sees one clear design. They are all in commit `0578a52`. To bring them back:
+
+- `git checkout 0578a52 -- precision coach assets/og/precision.jpg assets/og/coach.jpg assets/icons/precision-180.png assets/icons/coach-180.png` restores the two sites.
+- In `source/site/build.py`, set `PUBLISH = ['classic', 'precision', 'coach']`. The "Design concept" bar then links between them again.
+- In `source/build_site.py`, set `SHOW_ALTERNATIVES = True`. The hub goes back to the three-direction layout, with the early homepages and all six logos.
+
+The site has 7 pages plus a thank-you page: Home, Starter Set, Lessons, Services, Gear guide, Meet Aaron, Visit & book. Shared features:
 
 - **Starter Set builder:** mark shoes or a bag as "already have", add extra one-on-one hours, then "Request this set" opens the booking form already filled in.
 - **Booking form** (Netlify Forms, with a spam honeypot): what they need, name, phone, optional email, experience, days that work, notes. Service links pre-select the right option.
@@ -22,36 +26,36 @@ Each has 7 pages plus a thank-you page: Home, Starter Set, Lessons, Services, Ge
 - Mobile menu, sticky header, scroll reveals, and every animation switched off for visitors who ask for reduced motion.
 - SEO and sharing basics: unique titles and descriptions, LocalBusiness structured data with hours, social-share images, home-screen icons.
 - Checked on every page at desktop and phone sizes: no console errors, no broken images, no sideways scrolling, and no automated accessibility (axe) violations, including colour contrast.
-- A "Design concept" bar at the top of every page switches to the same page in the other two directions.
+- A "Design concept" bar at the top of every page says it is for review and links back to the hub. With more than one direction published, it switches to the same page in the others.
 
-Short links on Netlify, set in `_redirects`: `/3`, `/1` and `/2` open the three full sites. `/a`, `/b`, `/c` and `/d` open the four early homepages. `/brand` opens the Classic sign, cap and laptop mockups (the earlier Coach's Corner set is further down the same page). `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/1`. The short links only work on Netlify, not when the files are opened from disk. A branded `404.html` catches mistyped links.
+Short links on Netlify, set in `_redirects`: `/site` (and the older `/3`) open the website. `/brand` opens the sign, cap and laptop mockups. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/site`. The short links only work on Netlify, not when the files are opened from disk. A branded `404.html` catches mistyped links.
 
 | Folder | What's in it |
 |---|---|
-| `classic/`, `precision/`, `coach/` | The three full sites: 8 pages each plus that direction's `theme.css` |
+| `classic/` | The full site: 8 pages plus its `theme.css` |
 | `assets/` | Shared `css/base.css` and `js/site.js`, WebP photos (`img/`, plus Direction 3's rendered ball and lane art, `classic-ball-*.webp` and `classic-lane-*.webp`), social-share images (`og/`), home-screen icons (`icons/`) |
-| `concepts/` | The review site's pages: homepages A–D, logos, signage, shop cleanup, the brand boards, and thumbnails |
+| `concepts/` | The review site's pages: the brand mockups, the logo, door and window signs, the shop refresh plan, and thumbnails |
 | `photos/` | 9 web-ready shop photos: cropped, prices blanked, graded to the gray/black palette |
-| `logos/` | 6 logo boards (PNG @2x) and the marks as SVG. Logo 6 (Script Ball) has four: full colour for light backgrounds, a cream version for dark ones, one colour, and the ball mark on its own. All Logo 6 lettering is outlines, so the files need no fonts |
-| `signage/` | 4 print PDFs at true size (vector, fonts embedded), PNG previews, door vinyl artwork |
-| `mockups/` | Door & window before/after photo, shop-cleanup board, the Classic brand board (`classic-brand-board.jpg`) and its three parts (sign, cap, laptop), and the earlier Coach's Corner set (`coach-brand-*.jpg`) |
-| `source/` | Canvas board files (`*.dc.html`, `canvas.json`) and the scripts that built the photos, logos, signs and mockup |
+| `logos/` | Logo 6 (Script Ball, the Classic logo) plus the five earlier marks: 6 logo boards (PNG @2x) and the marks as SVG. Logo 6 (Script Ball) has four: full colour for light backgrounds, a cream version for dark ones, one colour, and the ball mark on its own. All Logo 6 lettering is outlines, so the files need no fonts |
+| `signage/` | The four Classic signs as print PDFs at true size (vector, fonts embedded) and PNG previews, plus the door lettering artwork (`door-vinyl-lettering@2x.png`, transparent) |
+| `mockups/` | Door & window before/after photo (the "after" shows the Classic signs), the shop refresh board, the Classic brand board (`classic-brand-board.jpg`) and its three parts (sign, cap, laptop), and the earlier Coach's Corner set (`coach-brand-*.jpg`) |
+| `source/` | The scripts that build everything, the Classic sign pages (`signs-classic/`), and the earlier canvas board files (`*.dc.html`, `canvas.json`) |
 
 ## Print specs
 
 | Piece | Size | Stock / note |
 |---|---|---|
-| Window cling | approx. 20 × 42 in | **Measure the glass first.** Perforated window film (one-way vision) on the inside, so the shop can still see out. Artwork scales proportionally. |
-| Door poster | 22 × 28 in | Fits the black frame already on the door. The opening is about 21 × 26 in, so the edges tuck under the mat. Matte stock, to cut glare under the acrylic. |
-| Front-desk poster | 11 × 17 in | Acrylic sign holder at the Linn Lanes front desk |
-| Hours card | 8.5 × 11 in | Office-printer friendly: white background, accent only on the bar and chips |
-| Door lettering | about 21 in wide | Cut vinyl, light gray/silver with the accent stripe. The ball's finger holes are cut out, so the door shows through. |
+| Window cling | approx. 20 × 42 in | **Measure the glass first.** Perforated window film (one-way vision) on the inside, so the shop can still see out. Artwork scales proportionally. Dark background, cream logo, red ball and Starter Set card. |
+| Door poster | 22 × 28 in | Fits the black frame already on the door. The opening is about 21 × 26 in, so the edges tuck under the mat; nothing important sits in the outer inch. Matte stock, to cut glare under the acrylic. Cream with a red inset frame: "Fit. Drill. Coach." |
+| Front-desk poster | 11 × 17 in | Acrylic sign holder at the Linn Lanes front desk. The services list. |
+| Hours card | 8.5 × 11 in | Prints on an office printer: white paper, red only on the "By appointment" chips and the swoosh. |
+| Door lettering | about 21 × 5.3 in | Two-colour cut vinyl, cream and red: the script and PRO SHOP in cream, the ball, swoosh and rules in red. The ball's finger holes are cut out, so the door shows through. Send the vendor `logos/logo-6-script-ball-light.svg` (outlines, no fonts needed) and the PNG as the colour guide. |
 
-- **Volt green (#C6F432) is brighter than CMYK can print.** Ask the printer for a proof or a fluorescent ink, or it will come out olive.
-- The PDFs have no bleed. Backgrounds are flat colors, so a printer can add 0.125 in by extending them.
-- Fonts are all free Google Fonts (OFL): Space Grotesk, Inter, JetBrains Mono, and Barlow for Direction 3. The logos also use Bricolage Grotesque, Barlow Condensed and Unbounded; Logo 6's script is Damion, thickened, with PRO SHOP in Barlow Bold.
-- **Ball red (#C8102E)** prints well in CMYK and is close to PMS 186 C. For embroidery, ask for a deep red thread; bright reds look pink on black twill.
-- The Logo 4 crest and Logo 5 monogram SVGs use live text. Convert the text to outlines before sending them to a sign or embroidery vendor.
+- **Ball red (#C8102E)** prints well in CMYK and is close to PMS 186 C. For vinyl, ask for a cherry or cardinal red and a cream or ivory film; for embroidery, ask for a deep red thread, since bright reds look pink on black twill.
+- The PDFs have no bleed. Backgrounds are flat colours, so a printer can add 0.125 in by extending them.
+- Every sign uses Barlow (a free Google Font, OFL) and Logo 6 as vector outlines, so the PDFs open the same anywhere.
+- The phone number, hours and payments on the signs come from `source/site/build.py`, the same place as the website, so they always match.
+- Earlier logos: the Logo 4 crest and Logo 5 monogram SVGs use live text. Convert the text to outlines before sending them to a sign or embroidery vendor.
 
 ## Confirm with Aaron before launch
 
@@ -61,7 +65,7 @@ Short links on Netlify, set in `_redirects`: `/3`, `/1` and `/2` open the three 
 - **Credentials:** "IBPSIA-certified" is from the certificate on the door. Storm VIP Shop Member 2025 is from the window decal. "Lifelong bowler" is from the brief.
 - **Services list:** inferred from what's in the photos: drill press, VISE inserts and slugs, Bob Smith adhesives, sanding pads, Dexter heels and slide pads, cleaners. Check that he offers each one.
 - **No prices anywhere, on purpose.** The copy says pricing is walked through at the fitting.
-- **Photos of Aaron:** every homepage has an empty photo slot for him.
+- **Photos of Aaron:** the home page and Meet Aaron page each have an empty photo slot for him ("Portrait of Aaron").
 - **Copy is a draft.** Starter Set contents: custom ball, custom fitting, one-hour lesson, shoes, bag, cleaning kit, plus add-on one-hour sessions.
 
 ## Rebuilding
@@ -70,16 +74,18 @@ The scripts in `source/` need Python 3 with `opencv-python-headless`, `numpy` an
 
 - `photos.py <raw-photos-dir> <out-dir>`: crops, blanks prices and color-grades the shop photos.
 - `logos.py <boards-dir> <kit-dir>`: writes the 5 logo boards and the SVG marks.
-- `signs.py <boards-dir>`: writes the 4 sign boards.
-- `boards2.py <boards-dir>`: writes the door mockup board and the shop-cleanup board.
-- `print_pdf.js <out-dir> "<board>:<width-in>:<height-in>" ...`: exports true-size vector PDFs.
-- `render_print.js <out-dir> <boards...>`: renders the signs at 2x and the door vinyl (`door-vinyl.html`).
-- `composite.py <door-photo> <render-dir> <out-dir>`: places the signs into the door photo.
-- `render_boards.js` and `render_local.js`: preview renders.
-- `build_site.py` then `site_thumbs.js`, both run from the repo root: rebuild the hub, early homepages, galleries, `_redirects` and `404.html`, then the thumbnails. Run them again after changing any board.
+- `signs_classic.py`: writes the four Classic signs and the door lettering as HTML pages in `source/signs-classic/`. It reads the phone, hours and payments from `site/build.py` and Logo 6 from `site/script-logo.json`.
+- `render_signs.js [out-dir]`: renders those pages to `signage/` (default): a 2x PNG and a true-size PDF of each sign, and the transparent door-lettering PNG. It checks each sign for overflowing text. Run from the repo root.
+- `composite.py <door-photo> signage <out-dir>`: places the Classic signs and door lettering into the door photo (`mockups/door-window-after.jpg`).
+- `signs.py <boards-dir>`: writes the earlier volt-green sign boards (the canvas versions).
+- `boards2.py <boards-dir>`: writes the door mockup board and the shop refresh board (`Shop-Refresh.dc.html`).
+- `print_pdf.js` and `render_print.js`: PDF and 2x renders of the earlier canvas signs.
+- `render_local.js <out-dir> <map.json> <boards...>`: renders canvas boards with their `/_blob/` photo ids mapped to local files (`map.json`: id → path, or a list of paths to try). `THEME=classic` (the default) recolours them to Classic red and Barlow; that is how `mockups/shop-cleanup-board.png` is made. `THEME=precision` keeps the original volt green.
+- `render_boards.js`: preview renders.
+- `build_site.py` then `site_thumbs.js`, both run from the repo root: rebuild the hub, galleries, `_redirects` and `404.html` (and the early homepages when `SHOW_ALTERNATIVES` is on), then the thumbnails. Run them again after changing any board.
 - `site/make_images.py`: writes the 800 and 1600 px WebP photos in `assets/img/` from `photos/`.
-- `site/build.py`: writes every page of `classic/`, `precision/` and `coach/`. All copy, hours, services and FAQs live at the top of this one file, so a fact changes in one place.
-- `site/og.js`: renders the social-share images and home-screen icons from `site/og.html`.
+- `site/build.py`: writes every page of each site listed in `PUBLISH` (now just `classic/`). All copy, hours, services and FAQs live at the top of this one file, so a fact changes in one place, and the signs read them from here too.
+- `site/og.js`: renders the social-share images and home-screen icons from `site/og.html` (`DIRS=classic,precision` for more than one).
 - `brand/script_logo.py <Damion.ttf> <Barlow-Bold.ttf>`: builds Logo 6 (the four SVGs in `logos/`) and `site/script-logo.json`, which the Direction 3 header, footer, share image and cap embroidery all draw from. It needs `fonttools` and `uharfbuzz` (`pip install fonttools uharfbuzz`) and the two font files from Google Fonts (not kept in this repo).
 - `brand/render.js <out-dir> [step ...]`: renders the brand mockups for Direction 3 (`classic`) and Direction 2 (`coach`): the sign (`brand/classic-sign.html` or `brand/sign.html`, HTML/CSS), the cap and the laptop (`brand/cap.html` and `brand/laptop.html`, three.js 3D scenes; `?brand=classic` and `?site=classic` switch them), then joins them into the board. Steps: `classic`, `coach`, or one part such as `classic-cap`; `hero` renders Direction 3's ball and lane art (`brand/hero.html`) into `assets/img/`; `logo6` renders the Logo 6 board. With no steps it does everything. Each laptop screen is a fresh capture of that site's `index.html`, so re-run it after changing the site. It needs three.js 0.170.0 installed somewhere (`npm install three@0.170.0` in any scratch folder, not in this repo) and its folder in `THREE_DIR`: `THREE_DIR=/path/to/node_modules/three node source/brand/render.js mockups`. Headless Chromium renders the 3D through its software GPU, so no graphics card is needed.
 
@@ -91,7 +97,7 @@ The `*.dc.html` boards load photos from the canvas's uploaded `/_blob/...` URLs.
 
 ## Turning the chosen direction into the live site
 
-1. Delete the other directions' folders and remove them from `THEMES` in `source/site/build.py`. In the same file, remove the `concept-bar` block and the robots `noindex` line (also the `X-Robots-Tag` header in `netlify.toml`).
+1. In `source/site/build.py`, keep only the chosen direction in `PUBLISH`. In the same file, remove the `concept-bar` block and the robots `noindex` line (also the `X-Robots-Tag` header in `netlify.toml`).
 2. Set `SITE_URL` in `source/site/build.py` to the real address, so social-share images use absolute links.
 3. **Forms:** in Netlify, turn on form detection (Site configuration → Forms), redeploy, then add an email notification to Aaron. Send a test request first.
 4. Replace the "Portrait of Aaron" placeholder with a real photo from the launch shoot.
@@ -99,6 +105,6 @@ The `*.dc.html` boards load photos from the canvas's uploaded `/_blob/...` URLs.
 6. Add real Google reviews only with permission; none are invented here on purpose.
 7. Point the domain, then submit the site to Google Search Console and update the Google Business Profile link.
 
-## About the shop-cleanup "after"
+## About the shop refresh "after"
 
 The ball-wall "after" is an illustration of the same fixtures in the same positions, not an edited photo. A real photo edit means removing the box stack and rebuilding the slatwall and counter behind it. That needs a generative tool such as Photoshop Generative Fill, which can use the illustration and checklist as its brief. The door mockup *is* photo-composited: real perspective, light and frame glare, with the tape scraps cloned out.

@@ -11,7 +11,8 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const only = process.argv.slice(2);
   for (const [s, file] of Object.entries(pages)) {
     if (only.length && !only.includes(s)) continue;
-    const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    if (!fs.existsSync(path.join(root, file))) continue;   // pages that are not built right now (e.g. the unpublished directions)
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: s.startsWith('site-') ? 2 : 1 });   // the site card is shown full width on the hub
     await p.goto('file://' + path.join(root, file), { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(4000);
     await p.evaluate(() => { const n = document.querySelector('nav[aria-label="Concept navigation"]'); if (n) n.style.display = 'none'; const c = document.querySelector('.concept-bar'); if (c) c.style.display = 'none'; });
