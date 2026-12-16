@@ -244,13 +244,16 @@ def hub_classic():
     w = lambda k: f'<strong style="color:var(--wh)">{k}</strong>'
     two = [('classic', '/site', '#3 &#183; Script Ball logo', 'The new Players Edge Pro Shop home page with the Script Ball logo: Find your fit, with a glossy red bowling ball on a lane',
             'Cream, black and ball red, with the Script Ball logo: a glossy red ball, the name in bold script and a red swoosh. &#8220;Find your fit.&#8221; A red ball rolls in over the lane, and the New Bowler Starter Set is one tap away.'),
-           ('badge', '/4', '#4 &#183; Frame Badge logo', 'The same home page with the Frame Badge logo in the header',
-            'The same seven pages, layout, copy and colours, with the Frame Badge logo: PLAYERS EDGE in a thin black frame, three pins breaking the top edge between PRO and SHOP, and the red ball below.')]
+           ('badge', '/4', '#4 &#183; Frame Badge logo', 'The same opening page with the Frame Badge logo in the header',
+            'The opening page only, to compare logos: the same layout and colours, with the Frame Badge. PLAYERS EDGE in a thin black frame, three pins breaking the top edge between PRO and SHOP, and the red ball below. The other pages come once the design is settled.')]
+    full = {'classic': True, 'badge': False}   # #4 is an opening-page preview until the logo is chosen
     site = ''.join(
         f'<article class="card site"><a href="{d}/index.html" class="site-img"><img src="concepts/thumbs/site-{d}.jpg" alt="{alt}" width="1440" height="900"></a>'
         f'<div class="body"><div class="row"><h3><a href="{d}/index.html" style="text-decoration:none">{name}</a></h3>'
         f'<span class="tag" style="background:#C8102E;color:#fff">{short}</span></div><p>{blurb}</p>'
-        f'<div class="links">' + ''.join(f'<a class="btn" href="{d}/{f}">{l}</a>' for f, l in SITE_PAGES) + '</div></div></article>'
+        + (f'<div class="links">' + ''.join(f'<a class="btn" href="{d}/{f}">{l}</a>' for f, l in SITE_PAGES) + '</div>' if full[d] else
+           f'<div class="links"><a class="btn" href="{d}/index.html">Opening page</a><a class="btn" href="classic/index.html">Compare with #3</a></div>')
+        + '</div></article>'
         for d, short, name, alt, blurb in two)
     brand = ('<a class="card" href="concepts/brand.html" style="grid-column:1/-1"><img src="mockups/classic-brand-board.jpg" '
              'alt="The brand in use: the cream and black shop sign over the window, an embroidered black trucker cap and the home page on a laptop" width="2400" height="2006" loading="lazy">'
@@ -265,10 +268,10 @@ def hub_classic():
 <p class="eyebrow">THE NEW WEBSITE &#183; FOR REVIEW</p>
 <h1>A pro shop that welcomes brand-new bowlers.</h1>
 <p class="lede">The new site has seven pages: Home, the New Bowler Starter Set (with a set builder), one-on-one Lessons, Services, a Gear guide, Meet Aaron, and Visit &amp; book with a request form. Every page works on a phone, so try it on yours.</p>
-<p class="lede">It comes in two versions with the same pages, layout and colours. Only the logo changes: <strong style="color:var(--wh)">#3</strong> has the Script Ball, <strong style="color:var(--wh)">#4</strong> the Frame Badge. Pick the one that feels like the shop.</p>
+<p class="lede">There are two logos to choose from. <strong style="color:var(--wh)">#3</strong> is the full site with the Script Ball. <strong style="color:var(--wh)">#4</strong> is just its opening page with the Frame Badge, so the two can be compared side by side; the rest follows once the design is settled.</p>
 <span class="draft">{DRAFT.upper()}</span>
-<p class="lede" style="font-size:14px;color:var(--st)">Short links: add {w('/site')} (or {w('/3')}) or {w('/4')} to this site&#8217;s address to open a version, {w('/brand')} for the sign, cap and laptop, and {w('/logo')}, {w('/signs')} or {w('/shop')} for the rest.</p>
-<h2>The website, two logos</h2>
+<p class="lede" style="font-size:14px;color:var(--st)">Short links: add {w('/site')} (or {w('/3')}) for the site, {w('/4')} for the #4 opening page, {w('/brand')} for the sign, cap and laptop, and {w('/logo')}, {w('/signs')} or {w('/shop')} for the rest.</p>
+<h2>The website and two logo options</h2>
 <section class="grid">{site}</section>
 <h2>The brand in use</h2>
 <section class="grid">{brand}</section>

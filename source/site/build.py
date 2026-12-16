@@ -4,11 +4,13 @@
 #   classic/    Direction 3: Classic (cream, black, red)   pairs with Logo 6, Script Ball (from the client's chosen brand board)
 #   badge/      Direction 4: Classic Badge                 Classic's pages, layout, copy and colours with Logo 7, Frame Badge
 #               (base='classic': it reuses Classic's home page and classic/theme.css, plus a few logo rules in BADGE_CSS)
+#               opening_only=True: just the opening screen (header + hero) is built, to compare logos before building more.
+#               Set it to False to build all eight pages (they were built in full at commit 2e3f465).
 # Only the directions in PUBLISH are built. The client is shown Classic and Classic Badge; the other two stay defined here
 # and come back by adding them to PUBLISH (their last built pages are in git at commit 0578a52).
 # usage (from the repo root): python3 -I source/site/make_images.py && python3 -I source/site/build.py
 # Plain HTML + CSS + one small JS file. Works on Netlify (form included), GitHub Pages, or from disk.
-import os, json, html
+import os, json, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIZES = json.load(open(os.path.join(ROOT, 'assets', 'img', 'sizes.json')))
@@ -41,7 +43,7 @@ THEMES = {
     'badge': dict(
         dir='badge', base='classic', name='Classic Badge', num=4, accent='#C8102E', theme_color='#F4EDE1', scheme='light',
         fonts='https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap',
-        cta='Book a fitting', form='booking-badge', icon='../logos/logo-7-badge-mark.svg'),
+        cta='Book a fitting', form='booking-badge', icon='../logos/logo-7-badge-mark.svg', opening_only=True),
 }
 PUBLISH = ['classic', 'badge']   # directions to build, in concept-bar order; e.g. ['classic', 'badge', 'precision', 'coach'] for all
 BADGE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'badge-logo.json')))   # Logo 7 outlines, from source/brand/badge_logo.py
@@ -50,6 +52,7 @@ BADGE_CSS = '''
 .lockup-badge { display: block; width: 236px; height: auto; overflow: visible; }
 .header-inner { min-height: 96px; }
 .footer-brand .lockup-badge { width: 300px; }
+a:not([href]) { cursor: default; }   /* opening-page preview: the links to pages not built yet do nothing */
 @media (max-width: 680px) {
   .lockup-badge { width: 178px; }
   .header-inner { min-height: 80px; }
@@ -273,6 +276,26 @@ def ld_json():
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
 # ------------------------------------------------------------------ page shell
+def concept_bar(t, fname, others):
+    """The black bar on top of every page: which design this is, and links to compare it with the others."""
+    if t.get('opening_only'):
+        label = f"#{t['num']} {t['name']} · opening page only, to compare the logo"
+        links = ''.join(f'<a href="../{o["dir"]}/index.html">Compare with #{o["num"]} {o["name"]}</a>' for o in others if not o.get('opening_only'))
+    elif others:
+        label = f"#{t['num']} {t['name']}"
+        links = '<span class="concept-see">Compare</span>' + ''.join(
+            f'<a href="../{o["dir"]}/{"index.html" if o.get("opening_only") else fname}">#{o["num"]} {o["name"]}'
+            f'{" (opening page)" if o.get("opening_only") and fname != "index.html" else ""}</a>' for o in others)
+    else:
+        label, links = 'For review, not the live site yet', ''
+    return (f'<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · {label}</p>'
+            f'<p class="concept-links">{links}<a href="../index.html">{"Review home" if others else "Logo, signs and more"}</a></p></div></aside>')
+
+def opening_only(doc):
+    """Trim a built home page to its opening screen: links to pages that are not built yet go inert, and the footer goes."""
+    doc = re.sub(r' href="(?:starter-set|lessons|services|gear-guide|about|visit|thanks)\.html[^"]*"', '', doc)
+    return re.sub(r'<footer class="site-footer">.*?</footer>\n', '', doc, flags=re.S)
+
 def page(t, fname, title, desc, main, ld=False):
     others = [THEMES[k] for k in PUBLISH if k != t['dir']]
     full_title = title if fname == 'index.html' else f'{title} · Players Edge Pro Shop'
@@ -306,8 +329,7 @@ def page(t, fname, title, desc, main, ld=False):
 </head>
 <body class="theme-{t['dir']} page-{fname[:-5]}">
 <a class="skip" href="#main">Skip to content</a>
-<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · {f"#{t['num']} {t['name']}" if others else 'For review, not the live site yet'}</p>
-<p class="concept-links">{'<span class="concept-see">See this page in</span>' if others else ''}{''.join(f'<a href="../{o["dir"]}/{fname}">#{o["num"]} {o["name"]}</a>' for o in others)}<a href="../index.html">{'Review home' if others else 'Logo, signs and more'}</a></p></div></aside>
+{concept_bar(t, fname, others)}
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="index.html">{lockup(t)}<span class="sr-only">, home</span></a>
@@ -809,15 +831,24 @@ for key in PUBLISH:
     t = THEMES[key]
     out = os.path.join(ROOT, t['dir'])
     os.makedirs(out, exist_ok=True)
+    built = 0
     for fname, spec, desc, ld in PAGES:
+        if t.get('opening_only') and spec is not None:   # only the opening page; clear any older full build
+            if os.path.exists(os.path.join(out, fname)):
+                os.remove(os.path.join(out, fname))
+            continue
         if spec is None:
             title = 'Players Edge Pro Shop · Bowling pro shop inside Linn Lanes, Lebanon OR'
             main = {'precision': home_precision, 'coach': home_coach, 'classic': home_classic}[t.get('base', key)](t)
+            if t.get('opening_only'):
+                main = main[:main.index('</section>') + len('</section>')]   # the hero, the first screen
         else:
             title, fn = spec
             main = fn(t)
-        open(os.path.join(out, fname), 'w', encoding='utf-8').write(page(t, fname, title.replace('&', '&amp;'), desc, main, ld))
+        doc = page(t, fname, title.replace('&', '&amp;'), desc, main, ld)
+        open(os.path.join(out, fname), 'w', encoding='utf-8').write(opening_only(doc) if t.get('opening_only') else doc)
+        built += 1
     if t.get('base'):   # a variant reuses its base direction's stylesheet, plus its own logo rules
         css = open(os.path.join(ROOT, t['base'], 'theme.css'), encoding='utf-8').read()
         open(os.path.join(out, 'theme.css'), 'w', encoding='utf-8').write(css.rstrip() + '\n' + BADGE_CSS)
-    print('built', t['dir'], len(PAGES), 'pages')
+    print('built', t['dir'], built, 'page' + ('s' if built > 1 else ''))

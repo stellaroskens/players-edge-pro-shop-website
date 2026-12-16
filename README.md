@@ -3,7 +3,7 @@
 The first-round canvas (early homepages, logos, volt-green signs, shop cleanup), kept for reference:
 https://claude.ai/artifact/2Vtm8CE4XDszQC3Mpm9PJx
 
-**Review site:** `index.html` is the hub. It shows **one design in two versions**, #3 Classic (`classic/`) and #4 Classic Badge (`badge/`), then the brand mockups, the logos, the door and window signs and the shop refresh plan. Everything is plain static HTML, ready for Netlify (settings in `netlify.toml`), and it also opens straight from disk. Search engines are told not to index it.
+**Review site:** `index.html` is the hub. It shows **the Classic site, #3** (`classic/`), and **the opening page of #4 Classic Badge** (`badge/`), a second logo to compare, then the brand mockups, the logos, the door and window signs and the shop refresh plan. Everything is plain static HTML, ready for Netlify (settings in `netlify.toml`), and it also opens straight from disk. Search engines are told not to index it.
 
 **Classic** is built from the red-ball brand board the client picked: red glossy ball, bold script "Players Edge", red swoosh, cream sign in a black frame, black cap, "Find your fit." homepage.
 
@@ -11,7 +11,7 @@ https://claude.ai/artifact/2Vtm8CE4XDszQC3Mpm9PJx
 - **Logo:** Logo 6, Script Ball.
 - **Opening animation:** the blurred lane and pins settle in, "Find your fit." rises, a red swoosh draws under "fit.", and a glossy red ball rolls in from the right and stops on its reflection.
 
-**#4 Classic Badge** (`badge/`) is the same site, with the same pages, layout, copy and colours, and a different logo: **Logo 7, Frame Badge**. PLAYERS EDGE in wide-spaced Barlow sits in a thin black frame with a red inset line. Three fanned pins with red neck stripes break the top edge between PRO and SHOP, and the red ball breaks the bottom edge. The header uses a compact version without the place line; the footer, the share image and the board show the full badge. It is an original drawing that takes its layout from a stock "bowling club" badge the client liked. That stock artwork is watermarked and licensed, so none of it is copied. There is no "EST." year, because the founding year isn't known yet; if Aaron gives one, it can go on the top edge in place of PRO and SHOP. In the code, `badge` has `base='classic'`: it reuses Classic's home page, and its `theme.css` is `classic/theme.css` plus the few logo rules in `BADGE_CSS` (both in `source/site/build.py`), so a change to Classic shows up in both.
+**#4 Classic Badge** (`badge/`) is the same design with a different logo, **Logo 7, Frame Badge**, shown as **the opening page only** (header and first screen) until the design is settled. Its links to other pages do nothing, and it has no footer. `opening_only=True` on its entry in `THEMES` does this; set it to `False` and rebuild to get all eight pages (built in full once, at commit `2e3f465`). No #4 signs or brand mockups are made yet, on purpose. PLAYERS EDGE in wide-spaced Barlow sits in a thin black frame with a red inset line. Three fanned pins with red neck stripes break the top edge between PRO and SHOP, and the red ball breaks the bottom edge. The header uses a compact version without the place line; the share image and the board show the full badge. It is an original drawing that takes its layout from a stock "bowling club" badge the client liked. That stock artwork is watermarked and licensed, so none of it is copied. There is no "EST." year, because the founding year isn't known yet; if Aaron gives one, it can go on the top edge in place of PRO and SHOP. In the code, `badge` has `base='classic'`: it reuses Classic's home page, and its `theme.css` is `classic/theme.css` plus the few logo rules in `BADGE_CSS` (both in `source/site/build.py`), so a change to Classic shows up in both.
 
 **The earlier options are saved, not lost.** Directions 1 (Precision, volt green) and 2 (Coach's Corner, amber), the four early homepages and the first five logos were taken off the review site so Aaron sees one clear design. They are all in commit `0578a52`. To bring them back:
 
@@ -28,13 +28,14 @@ The site has 7 pages plus a thank-you page: Home, Starter Set, Lessons, Services
 - Mobile menu, sticky header, scroll reveals, and every animation switched off for visitors who ask for reduced motion.
 - SEO and sharing basics: unique titles and descriptions, LocalBusiness structured data with hours, social-share images, home-screen icons.
 - Checked on every page at desktop and phone sizes: no console errors, no broken images, no sideways scrolling, and no automated accessibility (axe) violations, including colour contrast.
-- A "Design concept" bar at the top of every page says it is for review and switches to the same page in the other version (#3 or #4), or back to the hub.
+- A "Design concept" bar at the top of every page says it is for review, links to the other logo's opening page (#3 ↔ #4) to compare, and back to the hub.
 
-Short links on Netlify, set in `_redirects`: `/site` (and the older `/3`) open #3 Classic; `/4` (or `/badge`) opens #4 Classic Badge. `/brand` opens the sign, cap and laptop mockups. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/site`. The short links only work on Netlify, not when the files are opened from disk. A branded `404.html` catches mistyped links.
+Short links on Netlify, set in `_redirects`: `/site` (and the older `/3`) open #3 Classic; `/4` (or `/badge`) opens the #4 opening page. `/brand` opens the sign, cap and laptop mockups. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/site`. The short links only work on Netlify, not when the files are opened from disk. A branded `404.html` catches mistyped links.
 
 | Folder | What's in it |
 |---|---|
-| `classic/`, `badge/` | The two versions of the site (#3 and #4): 8 pages each plus a `theme.css` (`badge/theme.css` is generated from Classic's) |
+| `classic/` | The site (#3): 8 pages plus its `theme.css` |
+| `badge/` | The #4 opening page and its `theme.css` (generated from Classic's) |
 | `assets/` | Shared `css/base.css` and `js/site.js`, WebP photos (`img/`, plus Direction 3's rendered ball and lane art, `classic-ball-*.webp` and `classic-lane-*.webp`), social-share images (`og/`), home-screen icons (`icons/`) |
 | `concepts/` | The review site's pages: the brand mockups, the logo, door and window signs, the shop refresh plan, and thumbnails |
 | `photos/` | 9 web-ready shop photos: cropped, prices blanked, graded to the gray/black palette |
@@ -86,9 +87,9 @@ The scripts in `source/` need Python 3 with `opencv-python-headless`, `numpy` an
 - `render_boards.js`: preview renders.
 - `build_site.py` then `site_thumbs.js`, both run from the repo root: rebuild the hub, galleries, `_redirects` and `404.html` (and the early homepages when `SHOW_ALTERNATIVES` is on), then the thumbnails. Run them again after changing any board.
 - `site/make_images.py`: writes the 800 and 1600 px WebP photos in `assets/img/` from `photos/`.
-- `site/build.py`: writes every page of each site listed in `PUBLISH` (now `classic/` and `badge/`). All copy, hours, services and FAQs live at the top of this one file, so a fact changes in one place, and the signs read them from here too.
+- `site/build.py`: writes every page of each site listed in `PUBLISH` (now all of `classic/`, and only the opening page of `badge/`, which has `opening_only=True`). All copy, hours, services and FAQs live at the top of this one file, so a fact changes in one place, and the signs read them from here too.
 - `site/og.js`: renders the social-share images and home-screen icons from `site/og.html` (default `DIRS=classic,badge`).
-- `brand/badge_logo.py <Barlow-SemiBold.ttf> <Barlow-Bold.ttf>`: builds Logo 7, the Frame Badge (the five `logo-7-*.svg` files) and `site/badge-logo.json`, which the #4 header and footer draw from. Same requirements as `script_logo.py`. Then `THREE_DIR=... node source/brand/render.js mockups logo7` renders its board (`brand/logo7-board.html`).
+- `brand/badge_logo.py <Barlow-SemiBold.ttf> <Barlow-Bold.ttf>`: builds Logo 7, the Frame Badge (the five `logo-7-*.svg` files) and `site/badge-logo.json`, which the #4 header (and footer, once it has all its pages) draws from. Same requirements as `script_logo.py`. Then `THREE_DIR=... node source/brand/render.js mockups logo7` renders its board (`brand/logo7-board.html`).
 - `brand/script_logo.py <Damion.ttf> <Barlow-Bold.ttf>`: builds Logo 6 (the four SVGs in `logos/`) and `site/script-logo.json`, which the Direction 3 header, footer, share image and cap embroidery all draw from. It needs `fonttools` and `uharfbuzz` (`pip install fonttools uharfbuzz`) and the two font files from Google Fonts (not kept in this repo).
 - `brand/render.js <out-dir> [step ...]`: renders the brand mockups for Direction 3 (`classic`) and Direction 2 (`coach`), and the Logo 6 and Logo 7 boards (steps `logo6`, `logo7`): the sign (`brand/classic-sign.html` or `brand/sign.html`, HTML/CSS), the cap and the laptop (`brand/cap.html` and `brand/laptop.html`, three.js 3D scenes; `?brand=classic` and `?site=classic` switch them), then joins them into the board. Steps: `classic`, `coach`, or one part such as `classic-cap`; `hero` renders Direction 3's ball and lane art (`brand/hero.html`) into `assets/img/`; `logo6` renders the Logo 6 board. With no steps it does everything. Each laptop screen is a fresh capture of that site's `index.html`, so re-run it after changing the site. It needs three.js 0.170.0 installed somewhere (`npm install three@0.170.0` in any scratch folder, not in this repo) and its folder in `THREE_DIR`: `THREE_DIR=/path/to/node_modules/three node source/brand/render.js mockups`. Headless Chromium renders the 3D through its software GPU, so no graphics card is needed.
 
@@ -100,7 +101,7 @@ The `*.dc.html` boards load photos from the canvas's uploaded `/_blob/...` URLs.
 
 ## Turning the chosen direction into the live site
 
-1. In `source/site/build.py`, keep only the chosen version in `PUBLISH` (if Aaron picks #4, keep `classic` in `THEMES` too, since #4 reuses its home page and stylesheet; it just isn't published). In the same file, remove the `concept-bar` block and the robots `noindex` line (also the `X-Robots-Tag` header in `netlify.toml`).
+1. In `source/site/build.py`, keep only the chosen version in `PUBLISH` (if Aaron picks #4, set its `opening_only` to `False` so all eight pages are built, and keep `classic` in `THEMES` too, since #4 reuses its home page and stylesheet; it just isn't published). In the same file, remove the `concept-bar` block and the robots `noindex` line (also the `X-Robots-Tag` header in `netlify.toml`).
 2. Set `SITE_URL` in `source/site/build.py` to the real address, so social-share images use absolute links.
 3. **Forms:** in Netlify, turn on form detection (Site configuration → Forms), redeploy, then add an email notification to Aaron. Send a test request first.
 4. Replace the "Portrait of Aaron" placeholder with a real photo from the launch shoot.

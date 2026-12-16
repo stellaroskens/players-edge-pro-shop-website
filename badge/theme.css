@@ -180,6 +180,7 @@ body { font-size: 18px; }
 .lockup-badge { display: block; width: 236px; height: auto; overflow: visible; }
 .header-inner { min-height: 96px; }
 .footer-brand .lockup-badge { width: 300px; }
+a:not([href]) { cursor: default; }   /* opening-page preview: the links to pages not built yet do nothing */
 @media (max-width: 680px) {
   .lockup-badge { width: 178px; }
   .header-inner { min-height: 80px; }
