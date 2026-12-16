@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Coach's Corner brand mockup: the pro-shop sign over the shop window inside Linn Lanes.
+     Rendered by source/brand/render.js at 1200x500 CSS px, 2x. The window shows the shop's real (cleaned) photo. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@600;700&display=swap">
+<style>
+  html, body { margin: 0; }
+  .scene { position: relative; width: 1200px; height: 500px; overflow: hidden; background: #15171A; font-family: Inter, sans-serif; }
+  /* fascia wall: dark composite panels with faint seams and grain */
+  .fascia { position: absolute; inset: 0 0 196px 0; background:
+      linear-gradient(180deg, #0D0E10 0, #1B1E22 26px, #22262B 60%, #1C1F23 100%); }
+  .fascia::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 239px, rgba(0,0,0,.45) 239px 240px, rgba(255,255,255,.035) 240px 241px); }
+  .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"); }
+  /* light falling on the wall from the three lamps */
+  .wash { position: absolute; inset: 0 0 196px 0; background:
+      radial-gradient(160px 210px at 330px 40px, rgba(255,236,210,.18), transparent 70%),
+      radial-gradient(160px 210px at 600px 40px, rgba(255,236,210,.18), transparent 70%),
+      radial-gradient(160px 210px at 870px 40px, rgba(255,236,210,.18), transparent 70%); }
+
+  /* the sign: a light panel on stand-offs */
+  .panel { position: absolute; left: 150px; top: 58px; width: 900px; height: 216px; border-radius: 6px;
+    background: linear-gradient(180deg, #F3F3F4 0%, #E9EAEC 55%, #DFE0E3 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 -2px 0 rgba(0,0,0,.08) inset, 0 3px 0 #B9BCC1, 0 5px 0 #8E9298, 0 22px 30px rgba(0,0,0,.6), 0 50px 70px rgba(0,0,0,.35); }
+  .panel::before { content: ''; position: absolute; inset: 0; border-radius: 6px; opacity: .5;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.35) 0 1px, transparent 1px 3px); }
+  .panel::after { content: ''; position: absolute; inset: 0; border-radius: 6px; background:
+      radial-gradient(150px 190px at 180px 0, rgba(255,246,232,.55), transparent 75%),
+      radial-gradient(150px 190px at 450px 0, rgba(255,246,232,.55), transparent 75%),
+      radial-gradient(150px 190px at 720px 0, rgba(255,246,232,.55), transparent 75%),
+      linear-gradient(180deg, transparent 60%, rgba(0,0,0,.06)); }
+  .bolt { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #9EA2A8 60%, #6C7077); box-shadow: 0 1px 2px rgba(0,0,0,.4); z-index: 2; }
+  .lockup { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 34px; z-index: 1; }
+  .mark { width: 168px; height: 168px; overflow: visible; /* the hook's round end sits just past the 100-unit box */ filter: drop-shadow(0 3px 0 #15171A) drop-shadow(0 9px 8px rgba(0,0,0,.35)); margin-top: 6px; }
+  .words { display: flex; flex-direction: column; align-items: center; }
+  .name { font: 800 104px/0.9 'Bricolage Grotesque', sans-serif; letter-spacing: -.035em; color: #1E2126;
+    text-shadow: 0 1px 0 #2C3036, 0 2px 0 #2A2E33, 0 3px 0 #23272B, 0 4px 0 #1B1E22, 0 12px 12px rgba(0,0,0,.32); }
+  .sub { display: flex; align-items: center; gap: 18px; margin-top: 18px; font: 700 25px/1 Inter, sans-serif; letter-spacing: .5em; color: #2A2E34; padding-left: .5em;
+    text-shadow: 0 1px 0 #15171A, 0 5px 6px rgba(0,0,0,.25); }
+  .sub i { display: block; width: 78px; height: 6px; border-radius: 3px; background: linear-gradient(#FFA24A, #F07A10); box-shadow: 0 1px 0 #A9500A, 0 4px 6px rgba(0,0,0,.25), 0 0 14px rgba(255,138,31,.35); }
+
+  /* gooseneck lamps */
+  .lamps { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+  /* LED strip and the window below */
+  .led { position: absolute; left: 0; right: 0; top: 302px; height: 4px; background: #FFB061; box-shadow: 0 0 10px 2px rgba(255,138,31,.65), 0 0 40px 8px rgba(255,138,31,.25); z-index: 2; }
+  .header-rail { position: absolute; left: 0; right: 0; top: 304px; height: 16px; background: linear-gradient(#202328, #111215); z-index: 1; }
+  .window { position: absolute; left: 0; right: 0; top: 320px; bottom: 0; background: #0E0F11 url('../../photos/wall-straight.jpg') center 24% / cover no-repeat; filter: saturate(1.05); }
+  .window::before { content: ''; position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(255,138,31,.10), transparent 30%),
+      linear-gradient(112deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 52%, rgba(255,255,255,.09) 60%, rgba(255,255,255,0) 72%),
+      linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 40%, rgba(0,0,0,.35)); }
+  .mullion { position: absolute; top: 320px; bottom: 0; width: 16px; background: linear-gradient(90deg, #0A0B0C, #2A2D32 45%, #121315); box-shadow: 0 0 12px rgba(0,0,0,.6); z-index: 2; }
+  .vinyl { position: absolute; left: 0; right: 0; top: 450px; height: 32px; margin: 0; display: grid; grid-template-columns: repeat(3, 400px); align-items: center; justify-items: center; z-index: 1; background: rgba(240,240,241,.88); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset; font: 700 14px/1 Inter, sans-serif; letter-spacing: .32em; color: #1E2126; }
+  /* one word per pane, so no letter is ever hidden behind a mullion */
+  .vinyl span::before, .vinyl span::after { content: '\2022'; color: #E8760E; padding: 0 .55em 0 .25em; }
+  .vinyl span::after { padding: 0 0 0 .55em; }
+  .vignette { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(120% 95% at 50% 40%, transparent 55%, rgba(0,0,0,.55)); }
+</style></head>
+<body>
+<div class="scene" id="scene">
+  <div class="fascia"></div><div class="grain"></div><div class="wash"></div>
+
+  <div class="panel">
+    <span class="bolt" style="left:16px;top:16px"></span><span class="bolt" style="right:16px;top:16px"></span>
+    <span class="bolt" style="left:16px;bottom:16px"></span><span class="bolt" style="right:16px;bottom:16px"></span>
+    <div class="lockup">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="pin" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#4A5058"/><stop offset=".55" stop-color="#2A2E34"/><stop offset="1" stop-color="#16181C"/></radialGradient>
+          <linearGradient id="hook" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB061"/><stop offset="1" stop-color="#EE7410"/></linearGradient>
+        </defs>
+        <g fill="url(#pin)">
+          <circle cx="20" cy="22" r="7"/><circle cx="40" cy="22" r="7"/><circle cx="60" cy="22" r="7"/><circle cx="80" cy="22" r="7"/>
+          <circle cx="30" cy="40" r="7"/><circle cx="50" cy="40" r="7"/><circle cx="70" cy="40" r="7"/>
+          <circle cx="40" cy="58" r="7"/><circle cx="60" cy="58" r="7"/><circle cx="50" cy="76" r="7"/>
+        </g>
+        <path d="M94 99 C 97 84, 80 72, 58 68" fill="none" stroke="url(#hook)" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="words"><div class="name">Players Edge</div><div class="sub"><i></i>PRO SHOP<i></i></div></div>
+    </div>
+  </div>
+
+  <svg class="lamps" viewBox="0 0 1200 500" aria-hidden="true">
+    <defs>
+      <linearGradient id="arm" x1="0" x2="1"><stop offset="0" stop-color="#0B0C0E"/><stop offset=".5" stop-color="#3A3E44"/><stop offset="1" stop-color="#0B0C0E"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08090A"/><stop offset=".45" stop-color="#34383E"/><stop offset="1" stop-color="#0A0B0C"/></linearGradient>
+      <radialGradient id="lens" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFBF2"/><stop offset=".6" stop-color="#FFE9C7"/><stop offset="1" stop-color="#FFD08A" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="lamp">
+      <path d="M330 0 V18 C330 30, 330 30, 318 36" fill="none" stroke="url(#arm)" stroke-width="7" stroke-linecap="round"/>
+      <rect x="318" y="-2" width="24" height="7" rx="2" fill="#0B0C0E"/>
+      <path d="M296 30 L336 30 L344 50 L288 50 Z" fill="url(#shade)"/>
+      <ellipse cx="316" cy="51" rx="28" ry="5" fill="url(#lens)"/>
+      <ellipse cx="316" cy="56" rx="40" ry="10" fill="#FFE9C7" opacity=".18"/>
+    </g>
+    <use href="#lamp" x="270"/><use href="#lamp" x="540"/>
+  </svg>
+
+  <div class="led"></div><div class="header-rail"></div>
+  <div class="window"></div>
+  <div class="mullion" style="left:-4px"></div><div class="mullion" style="left:392px"></div><div class="mullion" style="left:792px"></div><div class="mullion" style="right:-4px"></div>
+  <p class="vinyl"><span>BALL FITTING</span><span>DRILLING</span><span>ONE-ON-ONE COACHING</span></p>
+  <div class="vignette"></div>
+</div>
+</body></html>

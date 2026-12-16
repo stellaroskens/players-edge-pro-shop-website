@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- Coach's Corner brand mockup: an embroidered trucker cap, built and lit in three.js.
+     Charcoal twill front with the Pocket Deck lockup in light gray and amber thread, light gray mesh back,
+     amber sandwich visor. Rendered by source/brand/render.js at 595x495 CSS px, 2x. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@700&display=swap">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<style>
+  html, body { margin: 0; }
+  .scene { position: relative; width: 595px; height: 495px; overflow: hidden; background: #111214; }
+  .bg { position: absolute; inset: -40px; background: url('../../photos/wall-hero.jpg') 30% 40% / cover; filter: blur(9px) brightness(.48) saturate(1.15); }
+  .table { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(180deg, rgba(22,24,28,0) 0%, rgba(22,24,28,.92) 22%, #121316 100%); }
+  .table::after { content: ''; position: absolute; left: 0; right: 0; top: 21%; height: 1px; background: rgba(255,255,255,.06); }
+  canvas { position: absolute; inset: 0; width: 595px; height: 495px; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(110% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
+</style></head>
+<body>
+<div class="scene" id="scene"><div class="bg"></div><div class="table"></div><canvas id="c"></canvas><div class="vig"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+await document.fonts.load('800 170px "Bricolage Grotesque"');
+await document.fonts.load('700 60px Inter');
+
+const W = 595, H = 495;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const aniso = renderer.capabilities.getMaxAnisotropy();
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+
+// ---------- canvas helpers ----------
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+function twill(ctx, w, h, base, light, dark) {
+  ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+  ctx.lineWidth = 1.4;
+  for (let i = -h; i < w; i += 5) {
+    ctx.strokeStyle = (i / 5) % 2 ? light : dark;
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke();
+  }
+  const img = ctx.getImageData(0, 0, w, h), d = img.data;      // fibre noise
+  for (let p = 0; p < d.length; p += 4) { const n = (Math.random() - .5) * 14; d[p] += n; d[p + 1] += n; d[p + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+// Pocket Deck mark: 10 pins + the hook, in mark units (viewBox 0..100), centred on (56, 57)
+const PINS = [[20,22],[40,22],[60,22],[80,22],[30,40],[50,40],[70,40],[40,58],[60,58],[50,76]];
+function markShape(ctx, cx, cy, s, part) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-56, -57);
+  if (part === 'pins') { ctx.beginPath(); PINS.forEach(([x, y]) => { ctx.moveTo(x + 7, y); ctx.arc(x, y, 7, 0, Math.PI * 2); }); ctx.fill(); }
+  else { ctx.lineCap = 'round'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(94, 99); ctx.bezierCurveTo(97, 84, 80, 72, 58, 68); ctx.stroke(); }
+  ctx.restore();
+}
+// satin-stitch look: solid thread colour, then fine alternating stitch lines clipped to the shape
+function stitched(w, h, draw, color, angle, gap = 4) {
+  const c = mk(w, h), x = c.getContext('2d');
+  x.fillStyle = color; x.strokeStyle = color; draw(x);
+  x.globalCompositeOperation = 'source-atop';
+  x.save(); x.translate(w / 2, h / 2); x.rotate(angle);
+  for (let i = -w; i < w; i += gap) {
+    x.fillStyle = (i / gap) % 2 ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.24)';
+    x.fillRect(i, -h, gap * .55, h * 2);
+  }
+  x.restore();
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(0,0,0,.18)');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  return c;
+}
+
+const YS = 1.15, ZS = 1.08;   // crown height and depth relative to its half-width
+const PH = 0.8, PV = 0.88;    // profile exponents below 1 fill the dome out into a structured, high-front trucker crown
+const BD = 0.42;              // the crown's bottom edge sweeps down from the brim to the back, as on a real cap
+const baseDrop = zn => -BD * (1 - zn) / 2;
+const deform = v => {
+  const s = Math.hypot(v.x, v.z), k = s > 1e-6 ? Math.pow(s, PH) / s : 0;
+  const zn = s > 1e-6 ? v.z / s : 1, yn = Math.pow(Math.max(v.y, 0), PV);
+  v.x *= k; v.z *= k;
+  v.y = yn * YS * (1 + 0.12 * v.z) + (1 - yn) * baseDrop(zn);  // front panel higher than the back: the crown slopes away
+  v.z *= ZS; return v;
+};
+const crownPoint = (phi, theta, r = 1) => deform(new THREE.Vector3(-r * Math.cos(phi) * Math.sin(theta), r * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta)));
+// ---------- front panel texture (2048 x 1360 = 120 degrees of crown x 90 degrees from the top) ----------
+const FW = 2048, FH = 1360;
+const front = mk(FW, FH), fx = front.getContext('2d');
+twill(fx, FW, FH, '#2A2E34', 'rgba(255,255,255,.035)', 'rgba(0,0,0,.08)');
+const bump = mk(FW, FH), bx = bump.getContext('2d');
+bx.fillStyle = '#6a6a6a'; bx.fillRect(0, 0, FW, FH);
+
+// On the model one texture pixel is taller than it is wide (the crown is tall), so each element is squashed
+// vertically by the width/height ratio measured on the crown at its own latitude: the stitched artwork keeps its true proportions.
+const squash = y => {
+  const t = Math.max(0.05, y / FH * Math.PI / 2), e = 1e-3, p = crownPoint(Math.PI / 2, t);
+  const h = p.distanceTo(crownPoint(Math.PI / 2 + e, t)) / e * (2 * Math.PI / 3) / FW;
+  const v = p.distanceTo(crownPoint(Math.PI / 2, t + e)) / e * (Math.PI / 2) / FH;
+  return h / v;
+};
+const at = (x, cy, draw) => { x.save(); x.translate(FW / 2, cy); x.scale(1, squash(cy)); draw(x); x.restore(); };
+const layers = [];
+const MY = 800, TY = 1105, RY = 1212;
+layers.push(stitched(FW, FH, x => at(x, MY, x => markShape(x, 0, 0, 4.6, 'pins')), '#E6E7EA', 0.6));
+layers.push(stitched(FW, FH, x => at(x, MY, x => markShape(x, 0, 0, 4.6, 'hook')), '#FF8A1F', -0.9, 3.5));
+layers.push(stitched(FW, FH, x => at(x, TY, x => { x.font = '800 222px "Bricolage Grotesque"'; x.textAlign = 'center'; x.fillText('Players Edge', 0, 0); }), '#ECEDEF', 1.2, 3.5));
+layers.push(stitched(FW, FH, x => at(x, RY + 20, x => { x.font = '700 74px Inter'; x.textAlign = 'center'; x.letterSpacing = '28px'; x.fillText('PRO SHOP', 14, 0); }), '#C9CDD3', 0.2, 3));
+layers.push(stitched(FW, FH, x => at(x, RY - 6, x => { x.beginPath(); x.roundRect(-600, -11, 210, 22, 11); x.roundRect(390, -11, 210, 22, 11); x.fill(); }), '#FF8A1F', 0.1, 3));
+for (const L of layers) {
+  fx.save(); fx.shadowColor = 'rgba(0,0,0,.6)'; fx.shadowBlur = 10; fx.shadowOffsetY = 5; fx.drawImage(L, 0, 0); fx.restore();
+  bx.save(); bx.filter = 'blur(4px) brightness(3)'; bx.drawImage(L, 0, 0); bx.restore();
+}
+const frontTex = new THREE.CanvasTexture(front); frontTex.colorSpace = THREE.SRGBColorSpace; frontTex.anisotropy = aniso;
+const bumpTex = new THREE.CanvasTexture(bump); bumpTex.anisotropy = aniso;
+
+// mesh panels: light gray trucker mesh, tiled
+const mesh = mk(256, 256), mx = mesh.getContext('2d');
+mx.fillStyle = '#9DA2A9'; mx.fillRect(0, 0, 256, 256);
+for (let r = 0; r < 18; r++) for (let q = 0; q < 18; q++) {
+  const x = q * 16 + (r % 2 ? 8 : 0), y = r * 14;
+  mx.fillStyle = '#30343A'; mx.beginPath(); mx.ellipse(x, y, 5.6, 4.6, 0, 0, Math.PI * 2); mx.fill();
+}
+const meshTex = new THREE.CanvasTexture(mesh); meshTex.colorSpace = THREE.SRGBColorSpace; meshTex.wrapS = meshTex.wrapT = THREE.RepeatWrapping; meshTex.repeat.set(16, 6); meshTex.anisotropy = aniso;
+
+// visor top: twill with three tonal stitch rows near the edge
+const visor = mk(2048, 512), vx = visor.getContext('2d');
+twill(vx, 2048, 512, '#2A2E34', 'rgba(255,255,255,.035)', 'rgba(0,0,0,.08)');
+vx.setLineDash([14, 6]); vx.lineWidth = 3;
+for (const v of [0.62, 0.76, 0.9]) { vx.strokeStyle = 'rgba(160,166,175,.45)'; vx.beginPath(); vx.moveTo(0, (1 - v) * 512); vx.lineTo(2048, (1 - v) * 512); vx.stroke(); }
+const visorTex = new THREE.CanvasTexture(visor); visorTex.colorSpace = THREE.SRGBColorSpace; visorTex.anisotropy = aniso;
+
+// ---------- geometry ----------
+function crownPart(phiStart, phiLen) {
+  const g = new THREE.SphereGeometry(1, 160, 72, phiStart, phiLen, 0, Math.PI / 2);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); deform(v); p.setXYZ(i, v.x, v.y, v.z); }
+  g.computeVertexNormals();
+  return g;
+}
+const cap = new THREE.Group();
+const fabric = new THREE.MeshStandardMaterial({ map: frontTex, bumpMap: bumpTex, bumpScale: 2.2, roughness: 0.9, metalness: 0 });
+const meshMat = new THREE.MeshStandardMaterial({ map: meshTex, roughness: 0.95 });
+const seamMat = new THREE.MeshStandardMaterial({ color: 0x24282d, roughness: 0.85 });
+const frontMesh = new THREE.Mesh(crownPart(Math.PI / 2 - Math.PI / 3, 2 * Math.PI / 3), fabric);
+const backMesh = new THREE.Mesh(crownPart(Math.PI / 2 + Math.PI / 3, 4 * Math.PI / 3), meshMat);
+cap.add(frontMesh, backMesh);
+for (const phi of [Math.PI / 2 - Math.PI / 3, Math.PI / 2 + Math.PI / 3, Math.PI / 2 - 2 * Math.PI / 3, Math.PI / 2 + 2 * Math.PI / 3, Math.PI * 1.5]) {
+  const pts = []; for (let i = 0; i <= 48; i++) pts.push(crownPoint(phi, 0.02 + i / 48 * (Math.PI / 2 - 0.02), 1.004));
+  cap.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.009, 8), seamMat));
+}
+const base = []; for (let i = 0; i <= 160; i++) base.push(crownPoint(i / 160 * Math.PI * 2, Math.PI / 2, 1.002));
+cap.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(base, true), 320, 0.012, 8, true), seamMat));
+const button = new THREE.Mesh(new THREE.SphereGeometry(0.075, 32, 16), seamMat);
+button.scale.set(1, 0.42, 1); button.position.set(0, YS + 0.012, 0); cap.add(button);
+for (const phi of [Math.PI / 2 - Math.PI / 2, Math.PI / 2 + Math.PI / 2]) {    // eyelets on the side panels
+  const e = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.011, 12, 24), seamMat);
+  const p = crownPoint(phi, 0.62, 1.006); e.position.copy(p); e.lookAt(p.clone().multiplyScalar(2)); cap.add(e);
+}
+
+// visor: a curved, tapered shell with a little thickness and an amber sandwich edge
+const A = 1.66, NU = 120, NV = 28, T = 0.034;
+function visorPoint(a, t) {
+  const ix = Math.sin(a), iz = ZS * Math.cos(a);
+  let nx = ix, nz = iz / (ZS * ZS); const l = Math.hypot(nx, nz); nx /= l; nz /= l;
+  const L = 0.74 * Math.pow(Math.max(0, Math.cos(a / A * Math.PI / 2)), 0.5), d = L * t;
+  const x = ix + nx * d, z = iz + nz * d;
+  return new THREE.Vector3(x, baseDrop(Math.cos(a)) - 0.03 * t - 0.16 * d - 0.16 * x * x * t, z);
+}
+function visorGeo(offset, flip, uvOn) {
+  const pos = [], uv = [], idx = [];
+  for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) {
+    const p = visorPoint(-A + 2 * A * i / NU, j / NV); pos.push(p.x, p.y + offset, p.z); uv.push(i / NU, j / NV);
+  }
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+    const a = i * (NV + 1) + j, b = a + NV + 1;
+    if (flip) idx.push(a, a + 1, b, b, a + 1, b + 1); else idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  if (uvOn) g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const visorTop = new THREE.Mesh(visorGeo(0, false, true), new THREE.MeshStandardMaterial({ map: visorTex, roughness: 0.9 }));
+const visorBottom = new THREE.Mesh(visorGeo(-T, true, false), new THREE.MeshStandardMaterial({ color: 0x3a3f46, roughness: 0.9 }));
+const edgePos = [], edgeIdx = [];
+for (let i = 0; i <= NU; i++) { const p = visorPoint(-A + 2 * A * i / NU, 1); edgePos.push(p.x, p.y, p.z, p.x, p.y - T, p.z); }
+for (let i = 0; i < NU; i++) { const a = i * 2; edgeIdx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
+const edgeGeo = new THREE.BufferGeometry(); edgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(edgePos, 3)); edgeGeo.setIndex(edgeIdx); edgeGeo.computeVertexNormals();
+const edge = new THREE.Mesh(edgeGeo, new THREE.MeshStandardMaterial({ color: 0xff8a1f, roughness: 0.6, side: THREE.DoubleSide }));
+cap.add(visorTop, visorBottom, edge);
+
+cap.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+scene.add(cap);
+function lows(rx) {              // lowest point of the brim and of the back of the crown for a given forward tilt
+  cap.rotation.x = rx; cap.updateMatrixWorld(true);
+  let f = Infinity, b = Infinity; const v = new THREE.Vector3();
+  for (const o of [visorBottom, backMesh]) {
+    const p = o.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld);
+      if (o === visorBottom) f = Math.min(f, v.y); else if (v.z < -0.4) b = Math.min(b, v.y); }
+  }
+  return [f, b];
+}
+let best = 0, err = Infinity;
+for (let rx = -0.5; rx <= 0.3; rx += 0.002) { const [f, b] = lows(rx); if (Math.abs(f - b) < err) { err = Math.abs(f - b); best = rx; } }
+const [lf, lb] = lows(best);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.55 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = Math.min(lf, lb) - 0.004; ground.receiveShadow = true; scene.add(ground);
+console.log('tilt', best.toFixed(3), 'ground', ground.position.y.toFixed(3));
+
+// ---------- light and camera ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a2a, 0.9));
+const key = new THREE.DirectionalLight(0xfff1e0, 2.8); key.position.set(-2.4, 4.6, 3.6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 14 }); key.shadow.bias = -0.0004; key.shadow.radius = 4;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.8); fill.position.set(3.6, 1.4, 2.4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffc68a, 2.4); rim.position.set(0.8, 2.6, -4.2); scene.add(rim);
+
+const camera = new THREE.PerspectiveCamera(24, W / H, 0.1, 50);
+camera.position.set(2.45, 2.25, 6.7);
+camera.lookAt(0.12, 0.24, 0.42);
+renderer.render(scene, camera);
+window.__ready = true;
+</script>
+</body></html>

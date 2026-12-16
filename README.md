@@ -24,17 +24,17 @@ Each has 7 pages plus a thank-you page: Home, Starter Set, Lessons, Services, Ge
 - Checked on every page at desktop and phone sizes: no console errors, no broken images, no sideways scrolling, and no automated accessibility (axe) violations, including colour contrast.
 - A "Design concept" bar at the top of every page switches to the same page in the other direction.
 
-Short links on Netlify, set in `_redirects`: `/1` and `/2` open the two full sites. `/a`, `/b`, `/c` and `/d` open the four early homepages. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/1`. The short links only work on Netlify, not when the files are opened from disk. A branded `404.html` catches mistyped links.
+Short links on Netlify, set in `_redirects`: `/1` and `/2` open the two full sites. `/a`, `/b`, `/c` and `/d` open the four early homepages. `/brand` opens the Coach's Corner sign, cap and laptop mockups. `/logo`, `/signs` and `/shop` open the other pages. For example, `your-site.netlify.app/1`. The short links only work on Netlify, not when the files are opened from disk. A branded `404.html` catches mistyped links.
 
 | Folder | What's in it |
 |---|---|
 | `precision/`, `coach/` | The two full sites: 8 pages each plus that direction's `theme.css` |
 | `assets/` | Shared `css/base.css` and `js/site.js`, WebP photos (`img/`), social-share images (`og/`), home-screen icons (`icons/`) |
-| `concepts/` | The review site's pages: homepages A–D, logos, signage, shop cleanup, and thumbnails |
+| `concepts/` | The review site's pages: homepages A–D, logos, signage, shop cleanup, the Coach's Corner brand board, and thumbnails |
 | `photos/` | 9 web-ready shop photos: cropped, prices blanked, graded to the gray/black palette |
 | `logos/` | 5 logo boards (PNG @2x) and the 5 marks as SVG |
 | `signage/` | 4 print PDFs at true size (vector, fonts embedded), PNG previews, door vinyl artwork |
-| `mockups/` | Door & window before/after photo, shop-cleanup board |
+| `mockups/` | Door & window before/after photo, shop-cleanup board, Coach's Corner brand board (`coach-brand-board.jpg`) and its three parts: sign, cap, laptop |
 | `source/` | Canvas board files (`*.dc.html`, `canvas.json`) and the scripts that built the photos, logos, signs and mockup |
 
 ## Print specs
@@ -79,6 +79,7 @@ The scripts in `source/` need Python 3 with `opencv-python-headless`, `numpy` an
 - `site/make_images.py`: writes the 800 and 1600 px WebP photos in `assets/img/` from `photos/`.
 - `site/build.py`: writes every page of `precision/` and `coach/`. All copy, hours, services and FAQs live at the top of this one file, so a fact changes in one place.
 - `site/og.js`: renders the social-share images and home-screen icons from `site/og.html`.
+- `brand/render.js <out-dir> [sign|cap|laptop|board]`: renders the Coach's Corner brand mockups from `brand/sign.html` (HTML/CSS), `brand/cap.html` and `brand/laptop.html` (three.js 3D scenes), then joins them into the board. The laptop screen is a fresh capture of `coach/index.html`, so re-run it after changing the site. It needs three.js 0.170.0 installed somewhere (`npm install three@0.170.0` in any scratch folder, not in this repo) and its folder in `THREE_DIR`: `THREE_DIR=/path/to/node_modules/three node source/brand/render.js mockups`. Headless Chromium renders the 3D through its software GPU, so no graphics card is needed.
 
 Full rebuild, from the repo root: `python3 -I source/site/make_images.py && python3 -I source/site/build.py && python3 -I source/build_site.py && node source/site/og.js && node source/site_thumbs.js`.
 

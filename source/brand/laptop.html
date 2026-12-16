@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Coach's Corner brand mockup: a space-gray laptop on a maple lane approach, showing the real Coach's Corner homepage.
+     The screen image (screen-coach.png) is a fresh capture of coach/index.html that source/brand/render.js serves to this page.
+     Rendered at 595x495 CSS px, 2x. -->
+<html lang="en"><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<style>
+  html, body { margin: 0; }
+  .scene { position: relative; width: 595px; height: 495px; overflow: hidden; background: #121316; }
+  .bg { position: absolute; inset: -40px; background: url('../../photos/wall-straight.jpg') 60% 30% / cover; filter: blur(10px) brightness(.42) saturate(1.1); }
+  /* warm pool of light behind the laptop, like the lane lights down the house */
+  /* the room falls off into darkness toward the lane, so the far end of the 3D lane melts into it */
+  .fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,21,23,0) 0%, rgba(20,21,23,.55) 22%, #141517 40%); }
+  .glow { position: absolute; inset: 0; background: radial-gradient(60% 40% at 62% 30%, rgba(255,160,70,.16), transparent 70%); }
+  canvas { position: absolute; inset: 0; width: 595px; height: 495px; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(115% 95% at 50% 42%, transparent 58%, rgba(0,0,0,.6)); pointer-events: none; }
+</style></head>
+<body>
+<div class="scene" id="scene"><div class="bg"></div><div class="fade"></div><div class="glow"></div><canvas id="c"></canvas><div class="vig"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const W = 595, H = 495;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const aniso = renderer.capabilities.getMaxAnisotropy();
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+scene.fog = new THREE.Fog(0x141517, 6.5, 13);
+
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const tex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // repeatable grain
+
+// ---------- the lane: lacquered maple boards running away from the viewer ----------
+const BOARDS = 16, BW = 128, LH = 2048;
+const lane = mk(BOARDS * BW, LH), lx = lane.getContext('2d');
+for (let b = 0; b < BOARDS; b++) {
+  const tone = 200 + rnd() * 26;
+  lx.fillStyle = `rgb(${tone + 22},${tone - 12},${tone - 70})`; lx.fillRect(b * BW, 0, BW, LH);
+  for (let g = 0; g < 26; g++) {                       // long grain lines
+    const x = b * BW + rnd() * BW, a = .05 + rnd() * .08;
+    lx.strokeStyle = `rgba(120,70,30,${a})`; lx.lineWidth = .6 + rnd() * 1.6;
+    lx.beginPath(); lx.moveTo(x, 0);
+    for (let y = 0; y <= LH; y += 128) lx.lineTo(x + Math.sin(y / 300 + b) * 3 + (rnd() - .5) * 2, y);
+    lx.stroke();
+  }
+  const butt = rnd() * LH;                              // one butt joint per board
+  lx.fillStyle = 'rgba(70,40,15,.45)'; lx.fillRect(b * BW, butt, BW, 2);
+  lx.fillStyle = 'rgba(60,35,12,.55)'; lx.fillRect(b * BW, 0, 2, LH);   // seam between boards
+}
+const laneTex = tex(lane); laneTex.wrapS = laneTex.wrapT = THREE.RepeatWrapping;
+const BOARD = 0.27;                                     // world width of one board
+laneTex.repeat.set(30 / (BOARDS * BOARD), 30 / (BOARDS * BOARD) / 4);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30),
+  new THREE.MeshStandardMaterial({ map: laneTex, color: 0x8f7a66, roughness: 0.3, metalness: 0, envMapIntensity: 0.3 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+// two targeting arrows inlaid in the lane, pointing down toward the pins
+const arrowShape = new THREE.Shape(); arrowShape.moveTo(0, 0.42); arrowShape.lineTo(0.085, -0.1); arrowShape.lineTo(-0.085, -0.1); arrowShape.closePath();
+const arrowMat = new THREE.MeshStandardMaterial({ color: 0x2b1a0e, roughness: 0.25 });
+for (const [x, z] of [[1.0, 1.76], [-0.42, 1.64]]) {   // staggered like real lane arrows: nearer the middle board, farther down the lane
+  const a = new THREE.Mesh(new THREE.ShapeGeometry(arrowShape), arrowMat);
+  a.rotation.x = -Math.PI / 2; a.position.set(x, 0.002, z); a.receiveShadow = true; scene.add(a);
+}
+
+// ---------- the laptop ----------
+const LW = 3.2, LD = 2.2, LT = 0.09;
+const laptop = new THREE.Group();
+const alu = new THREE.MeshStandardMaterial({ color: 0x6d7178, metalness: 0.85, roughness: 0.34 });
+const base = new THREE.Mesh(new RoundedBoxGeometry(LW, LT, LD, 4, 0.05), alu);
+base.position.y = LT / 2; laptop.add(base);
+
+// deck: keyboard well, keys and trackpad, with a metalness/roughness map so the keys read as plastic
+const KW = 2048, KH = Math.round(2048 * LD / LW);
+const deck = mk(KW, KH), dx = deck.getContext('2d');
+const mr = mk(KW, KH), mx = mr.getContext('2d');
+dx.fillStyle = '#7b7f86'; dx.fillRect(0, 0, KW, KH);
+mx.fillStyle = 'rgb(0,88,255)'; mx.fillRect(0, 0, KW, KH);                   // aluminium: rough .35, metal 1
+for (let y = 0; y < KH; y += 3) { dx.fillStyle = `rgba(255,255,255,${0.012 + rnd() * 0.02})`; dx.fillRect(0, y, KW, 1); }   // brushed finish
+const well = { x: 150, y: 90, w: KW - 300, h: 590 };
+dx.fillStyle = '#4e5257'; dx.beginPath(); dx.roundRect(well.x, well.y, well.w, well.h, 26); dx.fill();
+const rows = [{ n: 14, h: 52 }, { n: 14, h: 92 }, { n: 14, h: 92 }, { n: 13, h: 92 }, { n: 12, h: 92 }, { n: 10, h: 92 }];
+let ky = well.y + 22;
+rows.forEach((r, ri) => {
+  const gap = 14;
+  const unit = (well.w - 44 - gap * (r.n - 1)) / r.n;
+  let kx = well.x + 22;
+  if (ri === 5) {                                     // bottom row: modifiers and a long space bar
+    const keys = [1, 1, 1.2, 1.3, 5.6, 1.3, 1.2, 1, 1, 1]; const tot = keys.reduce((a, b) => a + b, 0);
+    const u = (well.w - 44 - gap * (keys.length - 1)) / tot;
+    for (const k of keys) { drawKey(kx, ky, u * k, r.h); kx += u * k + gap; }
+  } else {
+    for (let i = 0; i < r.n; i++) { const w = (ri === 3 && (i === 0 || i === r.n - 1)) || (ri === 4 && (i === 0 || i === r.n - 1)) ? unit * 1.45 : unit; drawKey(kx, ky, w, r.h); kx += w + gap; }
+  }
+  ky += r.h + 14;
+});
+function drawKey(x, y, w, h) {
+  if (x + w > well.x + well.w - 18) w = well.x + well.w - 18 - x;
+  dx.fillStyle = '#0d0e10'; dx.beginPath(); dx.roundRect(x, y, w, h, 10); dx.fill();
+  dx.fillStyle = 'rgba(255,255,255,.05)'; dx.beginPath(); dx.roundRect(x + 3, y + 3, w - 6, h * .45, 8); dx.fill();
+  mx.fillStyle = 'rgb(0,215,0)'; mx.beginPath(); mx.roundRect(x, y, w, h, 10); mx.fill();   // matte plastic: rough .85, metal 0
+}
+const pad = { w: 720, h: 470 }; pad.x = (KW - pad.w) / 2; pad.y = well.y + well.h + 70;
+dx.fillStyle = '#6f737a'; dx.strokeStyle = 'rgba(0,0,0,.35)'; dx.lineWidth = 3; dx.beginPath(); dx.roundRect(pad.x, pad.y, pad.w, pad.h, 22); dx.fill(); dx.stroke();
+mx.fillStyle = 'rgb(0,60,80)'; mx.beginPath(); mx.roundRect(pad.x, pad.y, pad.w, pad.h, 22); mx.fill();          // glass pad: rough .24
+dx.fillStyle = 'rgba(0,0,0,.35)'; dx.fillRect(KW / 2 - 120, KH - 10, 240, 10);                                       // finger notch
+const deckMat = new THREE.MeshStandardMaterial({ map: tex(deck), metalnessMap: tex(mr, false), roughnessMap: tex(mr, false), metalness: 1, roughness: 1 });
+const deckMesh = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.1, LD - 0.1), deckMat);
+deckMesh.rotation.x = -Math.PI / 2; deckMesh.position.y = LT + 0.0008; laptop.add(deckMesh);
+
+// lid, hinged at the back edge of the base
+const OPEN = -0.27, LIDH = 2.1, LIDT = 0.04;
+const hinge = new THREE.Group(); hinge.position.set(0, LT, -LD / 2 + 0.06); hinge.rotation.x = OPEN; laptop.add(hinge);
+const lid = new THREE.Mesh(new RoundedBoxGeometry(LW, LIDH, LIDT, 4, 0.018), alu);
+lid.position.set(0, LIDH / 2, -LIDT / 2); hinge.add(lid);
+const bezel = new THREE.Mesh(new RoundedBoxGeometry(LW - 0.04, LIDH - 0.04, 0.004, 2, 0.002),
+  new THREE.MeshStandardMaterial({ color: 0x0a0b0d, roughness: 0.12, metalness: 0 }));
+bezel.position.set(0, LIDH / 2, 0.001); hinge.add(bezel);
+const SW = LW - 0.2, SH = SW / 1.6;
+const screenTex = await new THREE.TextureLoader().loadAsync('screen-coach.png');
+screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.anisotropy = aniso;
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+const SY = LIDH - 0.09 - SH / 2; screen.position.set(0, SY, 0.0035); hinge.add(screen);
+const cam = new THREE.Mesh(new THREE.CircleGeometry(0.012, 20), new THREE.MeshStandardMaterial({ color: 0x1d2530, roughness: 0.1 }));
+cam.position.set(0, LIDH - 0.045, 0.0036); hinge.add(cam);
+// glass: a soft diagonal reflection over the display
+const gl = mk(512, 320), gx = gl.getContext('2d');
+const gg = gx.createLinearGradient(0, 0, 512, 320);
+gg.addColorStop(0, 'rgba(255,255,255,.06)'); gg.addColorStop(.38, 'rgba(255,255,255,.02)'); gg.addColorStop(.39, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+gx.fillStyle = gg; gx.fillRect(0, 0, 512, 320);
+const glass = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.04, LIDH - 0.04), new THREE.MeshBasicMaterial({ map: tex(gl), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+glass.position.set(0, LIDH / 2, 0.0045); hinge.add(glass);
+// hinge barrel and rubber feet
+const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, LW - 0.7, 24), new THREE.MeshStandardMaterial({ color: 0x2a2d32, metalness: 0.6, roughness: 0.4 }));
+barrel.rotation.z = Math.PI / 2; barrel.position.set(0, LT - 0.01, -LD / 2 + 0.05); laptop.add(barrel);
+
+laptop.traverse(o => { if (o.isMesh) { o.castShadow = o !== glass && o !== screen; o.receiveShadow = true; } });
+laptop.position.set(0.05, 0.002, 0); laptop.rotation.y = -0.03;
+scene.add(laptop);
+
+// ---------- light and camera ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a2a1c, 0.55));
+const key = new THREE.DirectionalLight(0xfff0dc, 2.2); key.position.set(-3.5, 6, 3.2); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 20 }); key.shadow.bias = -0.0003; key.shadow.radius = 5;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffb978, 1.4); rim.position.set(2.5, 3, -5); scene.add(rim);
+const screenGlow = new THREE.PointLight(0xf2f2f4, 1.4, 3.2, 2);   // the display lighting the keyboard
+screenGlow.position.set(0, 1.0, 0.1); laptop.add(screenGlow);
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 60);
+camera.position.set(-1.1, 2.25, 6.05);
+camera.lookAt(0.12, 0.84, -0.32);
+renderer.render(scene, camera);
+window.__ready = true;
+</script>
+</body></html>
