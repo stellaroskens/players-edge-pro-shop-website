@@ -39,7 +39,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 # 302 (temporary) so they can point somewhere else later, and so the browser lands on the real page path
 # and every relative link (photos, prev/next buttons) keeps working.
 SHORT = ([('/1', 'precision/'), ('/2', 'coach/'), ('/3', 'classic/'), ('/a', 'concepts/home-a.html'), ('/b', 'concepts/home-b.html'), ('/c', 'concepts/home-c.html'),
-          ('/d', 'concepts/home-d.html')] if SHOW_ALTERNATIVES else [('/site', 'classic/'), ('/3', 'classic/')]) + [
+          ('/d', 'concepts/home-d.html')] if SHOW_ALTERNATIVES else [('/site', 'classic/'), ('/3', 'classic/'), ('/4', 'badge/'), ('/badge', 'badge/')]) + [
          ('/logo', 'concepts/logos.html'), ('/signs', 'concepts/signage.html'), ('/shop', 'concepts/shop-cleanup.html'), ('/brand', 'concepts/brand.html')]
 
 def redirects():
@@ -130,7 +130,7 @@ LOOK = (':root{--bk:#0C0D0F;--ch:#16181B;--gr:#2E3238;--st:#8E949D;--lt:#E9EAEC;
         if SHOW_ALTERNATIVES else
         ':root{--bk:#121110;--ch:#1C1A18;--gr:#2E2A26;--st:#B5AC9F;--lt:#F3EBDD;--wh:#F7F2E8;--acc:#FF6B73;--tx:#CBC2B4;--ln:#2B2825;--ln2:#4A443E;--chip:#F3EBDD;'
         "--f-body:Barlow,system-ui,sans-serif;--f-head:Barlow,system-ui,sans-serif;--f-mono:Barlow,system-ui,sans-serif;--h1-style:italic;--h1-weight:800}"
-        '.hub-logo{display:block;width:min(340px,78vw);height:auto;margin:0 0 30px}.eyebrow{font-weight:700}.tag{font-weight:700}'
+        '.hub-logo{display:block;width:min(340px,78vw);height:auto;margin:0 0 30px}.hub-logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px 44px;margin:0 0 30px}.hub-logos img{display:block;height:auto;max-width:78vw}.eyebrow{font-weight:700}.tag{font-weight:700}'
         'h1{letter-spacing:-.015em}body{border-top:4px solid #C8102E}')
 CSS = '''<style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -189,13 +189,15 @@ def tag_style(bg):
 SITES = [  # dir, number, name, accent, thumb, blurb (listed first = shown first)
     ('classic', 3, 'Classic', '#C8102E', 'site-classic',
      'Cream, black and ball red, with Logo 6 (Script Ball), from the red-ball brand board. Bold and classic: “Find your fit.” A glossy red ball rolls in over the lane.'),
+    ('badge', 4, 'Classic Badge', '#C8102E', 'site-badge',
+     'The same pages, layout, copy and colours as Classic, with Logo 7 (Frame Badge): PLAYERS EDGE in a thin frame, three pins on top and the red ball below.'),
     ('precision', 1, 'Precision', '#C6F432', 'site-precision',
      'Black, graphite and volt green, with Logo 1 (Edge Ball). Technical and confident: measured details, a hook line that draws itself, a ball that rolls in.'),
     ('coach', 2, 'Coach’s Corner', '#FF8A1F', 'site-coach',
      'Light gray, charcoal and amber, with Logo 2 (Pocket Deck). Warm and welcoming: “Never owned a ball? Perfect.” Built around the brand-new bowler.'),
 ]
 if not SHOW_ALTERNATIVES:
-    SITES = [x for x in SITES if x[0] == 'classic']
+    SITES = [x for x in SITES if x[0] in ('classic', 'badge')]
 SITE_PAGES = [('index.html', 'Home'), ('starter-set.html', 'Starter Set'), ('lessons.html', 'Lessons'), ('services.html', 'Services'),
               ('gear-guide.html', 'Gear guide'), ('about.html', 'Meet Aaron'), ('visit.html', 'Visit &amp; book')]
 
@@ -240,29 +242,33 @@ def hub():
 def hub_classic():
     """The review home Aaron sees: one website (Classic), its brand in use, then the logo, the signs and the shop plan."""
     w = lambda k: f'<strong style="color:var(--wh)">{k}</strong>'
-    pages = ''.join(f'<a class="btn" href="classic/{f}">{l}</a>' for f, l in SITE_PAGES)
-    site = ('<article class="card site" style="grid-column:1/-1"><a href="classic/index.html" class="site-img"><img src="concepts/thumbs/site-classic.jpg" '
-            'alt="The new Players Edge Pro Shop home page: Find your fit, with a glossy red bowling ball on a lane" width="1440" height="900"></a>'
-            '<div class="body"><div class="row"><h3><a href="classic/index.html" style="text-decoration:none">The website &#183; seven pages</a></h3>'
-            '<span class="tag" style="background:#C8102E;color:#fff">/site</span></div>'
-            '<p>Cream, black and ball red, with the Script Ball logo. &#8220;Find your fit.&#8221; A glossy red ball rolls in over the lane, and the New Bowler Starter Set is one tap away.</p>'
-            f'<div class="links">{pages}</div></div></article>')
+    two = [('classic', '/site', '#3 &#183; Script Ball logo', 'The new Players Edge Pro Shop home page with the Script Ball logo: Find your fit, with a glossy red bowling ball on a lane',
+            'Cream, black and ball red, with the Script Ball logo: a glossy red ball, the name in bold script and a red swoosh. &#8220;Find your fit.&#8221; A red ball rolls in over the lane, and the New Bowler Starter Set is one tap away.'),
+           ('badge', '/4', '#4 &#183; Frame Badge logo', 'The same home page with the Frame Badge logo in the header',
+            'The same seven pages, layout, copy and colours, with the Frame Badge logo: PLAYERS EDGE in a thin black frame, three pins breaking the top edge between PRO and SHOP, and the red ball below.')]
+    site = ''.join(
+        f'<article class="card site"><a href="{d}/index.html" class="site-img"><img src="concepts/thumbs/site-{d}.jpg" alt="{alt}" width="1440" height="900"></a>'
+        f'<div class="body"><div class="row"><h3><a href="{d}/index.html" style="text-decoration:none">{name}</a></h3>'
+        f'<span class="tag" style="background:#C8102E;color:#fff">{short}</span></div><p>{blurb}</p>'
+        f'<div class="links">' + ''.join(f'<a class="btn" href="{d}/{f}">{l}</a>' for f, l in SITE_PAGES) + '</div></div></article>'
+        for d, short, name, alt, blurb in two)
     brand = ('<a class="card" href="concepts/brand.html" style="grid-column:1/-1"><img src="mockups/classic-brand-board.jpg" '
              'alt="The brand in use: the cream and black shop sign over the window, an embroidered black trucker cap and the home page on a laptop" width="2400" height="2006" loading="lazy">'
-             '<div class="body"><div class="row"><h3>The shop sign, a cap and the site</h3><span class="tag" style="background:#C8102E;color:#fff">/brand</span></div>'
+             '<div class="body"><div class="row"><h3>The shop sign, a cap and the site (#3)</h3><span class="tag" style="background:#C8102E;color:#fff">/brand</span></div>'
              '<p>The Script Ball logo out in the world: the cream sign in its black frame over the shop window, a black trucker cap embroidered in cream and red, and the new home page on a laptop.</p></div></a>')
-    more = [('concepts/logos.html', 'logos/logo-6-board@2x.png', 'Logo', 'The Script Ball logo: full colour, a version for dark backgrounds, one colour, the ball on its own, and small-size tests.'),
+    more = [('concepts/logos.html', 'logos/logo-7-board@2x.png', 'Logos', 'Both logos, Script Ball (#3) and Frame Badge (#4): full colour, a version for dark backgrounds, one colour, the icon, and small-size tests.'),
             ('concepts/signage.html', 'mockups/door-window-after.jpg', 'Door &amp; window signs', 'Window cling, door poster, front-desk poster, hours card and door lettering, shown on the real door, with print-ready PDFs.'),
             ('concepts/shop-cleanup.html', 'mockups/shop-cleanup-board.png', 'Shop refresh plan', 'Same fixtures, same layout, less clutter: the ball wall plan and a zone-by-zone checklist.')]
     short_of = {'concepts/' + t.split('/')[-1]: k for k, t in SHORT}
     more_html = ''.join(f'<a class="card" href="{h}"><img src="{im}" alt="" loading="lazy"><div class="body"><div class="row"><h3>{t}</h3><span class="tag" style="background:var(--chip)">{short_of[h]}</span></div><p>{d}</p></div></a>' for h, im, t, d in more)
-    body = f'''<img class="hub-logo" src="logos/logo-6-script-ball-light.svg" alt="Players Edge Pro Shop" width="340" height="86">
+    body = f'''<div class="hub-logos"><img src="logos/logo-6-script-ball-light.svg" alt="Players Edge Pro Shop, Script Ball logo" width="300" height="75"><img src="logos/logo-7-badge-light.svg" alt="Players Edge Pro Shop, Frame Badge logo" width="226" height="104"></div>
 <p class="eyebrow">THE NEW WEBSITE &#183; FOR REVIEW</p>
 <h1>A pro shop that welcomes brand-new bowlers.</h1>
 <p class="lede">The new site has seven pages: Home, the New Bowler Starter Set (with a set builder), one-on-one Lessons, Services, a Gear guide, Meet Aaron, and Visit &amp; book with a request form. Every page works on a phone, so try it on yours.</p>
+<p class="lede">It comes in two versions with the same pages, layout and colours. Only the logo changes: <strong style="color:var(--wh)">#3</strong> has the Script Ball, <strong style="color:var(--wh)">#4</strong> the Frame Badge. Pick the one that feels like the shop.</p>
 <span class="draft">{DRAFT.upper()}</span>
-<p class="lede" style="font-size:14px;color:var(--st)">Short links: add {w('/site')} to this site&#8217;s address to open the website, {w('/brand')} for the sign, cap and laptop, and {w('/logo')}, {w('/signs')} or {w('/shop')} for the rest.</p>
-<h2>The website</h2>
+<p class="lede" style="font-size:14px;color:var(--st)">Short links: add {w('/site')} (or {w('/3')}) or {w('/4')} to this site&#8217;s address to open a version, {w('/brand')} for the sign, cap and laptop, and {w('/logo')}, {w('/signs')} or {w('/shop')} for the rest.</p>
+<h2>The website, two logos</h2>
 <section class="grid">{site}</section>
 <h2>The brand in use</h2>
 <section class="grid">{brand}</section>
@@ -290,6 +296,8 @@ else:
         if os.path.exists(f):
             os.remove(f)
 hub()
+LOGO7 = ('logos/logo-7-board@2x.png', 'Logo 7, Frame Badge', 'Logo 7 &#183; Frame Badge (#4)', 'PLAYERS EDGE in a thin black frame with a red inset line, three pins breaking the top edge between PRO and SHOP, and the red ball breaking the bottom. The board shows it on black and on cream, in one colour, the pins-and-ball icon at 64, 32 and 16 px, the header version, and the palette.',
+     [('Badge (SVG)', 'logos/logo-7-badge.svg'), ('On dark (SVG)', 'logos/logo-7-badge-light.svg'), ('One colour (SVG)', 'logos/logo-7-badge-1c.svg'), ('Header version (SVG)', 'logos/logo-7-badge-compact.svg'), ('Icon (SVG)', 'logos/logo-7-badge-mark.svg')])
 LOGO6 = [
     ('logos/logo-6-board@2x.png', 'Logo 6, Script Ball', 'Logo 6 &#183; Script Ball', 'A glossy red ball, a bold connected script, a red swoosh and PRO SHOP between red rules. The Direction 3 logo, from the red-ball brand board.',
      [('Logo (SVG)', 'logos/logo-6-script-ball.svg'), ('On dark (SVG)', 'logos/logo-6-script-ball-light.svg'), ('One colour (SVG)', 'logos/logo-6-script-ball-1c.svg'), ('Ball mark (SVG)', 'logos/logo-6-ball-mark.svg')]),
@@ -304,8 +312,9 @@ if SHOW_ALTERNATIVES:
         ('logos/logo-5-board@2x.png', 'Logo 5, PE Monogram', 'Logo 5 &#183; PE Monogram', 'Works best as a small app or social icon. Pairs with Homepage D.', [('Mark (SVG)', 'logos/logo-5-pe-monogram-mark.svg')]),
     ])
 else:
-    gallery('logos', 'Logo', 'The Script Ball logo: a glossy red ball, a bold connected script, a red swoosh and PRO SHOP between red rules. The board shows it on black and on cream, in one colour, at small sizes, and the palette. Every file is outlines, so a sign or embroidery shop can use it as is.', [
-        ('logos/logo-6-board@2x.png', 'The Script Ball logo board', 'Script Ball', 'The board: the logo on black and on cream, in one colour, at 64, 32 and 16 px, and the palette (black, cream, ball red, deep red).', LOGO6[0][4])])
+    gallery('logos', 'Logos', 'Two logos for the same website: Script Ball goes with #3, Frame Badge with #4. Every file is outlines, so a sign or embroidery shop can use it as is.', [
+        ('logos/logo-6-board@2x.png', 'The Script Ball logo board', 'Logo 6 &#183; Script Ball (#3)', 'A glossy red ball, a bold connected script, a red swoosh and PRO SHOP between red rules. The board shows it on black and on cream, in one colour, at 64, 32 and 16 px, and the palette (black, cream, ball red, deep red).', LOGO6[0][4]),
+        LOGO7])
 gallery('signage', 'Door &amp; window signs', 'Placed into the real door photo with matched perspective, light and frame glare. The PDFs are print-ready at true size, with the logo as vector outlines.', [
     ('mockups/door-window-after.jpg', 'The shop door and window with the new signs', 'After', 'New window cling, door poster and door lettering.', []),
     ('mockups/door-window-before.jpg', 'The shop door and window today', 'Before', 'The door and window today.', []),

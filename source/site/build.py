@@ -2,8 +2,10 @@
 #   precision/  Direction 1: Precision (dark, volt)        pairs with Logo 1, Edge Ball
 #   coach/      Direction 2: Coach's Corner (light, amber) pairs with Logo 2, Pocket Deck
 #   classic/    Direction 3: Classic (cream, black, red)   pairs with Logo 6, Script Ball (from the client's chosen brand board)
-# Only the directions in PUBLISH are built. The client is shown Classic alone; the other two stay defined here and come back
-# by adding them to PUBLISH (their last built pages are in git at commit 0578a52).
+#   badge/      Direction 4: Classic Badge                 Classic's pages, layout, copy and colours with Logo 7, Frame Badge
+#               (base='classic': it reuses Classic's home page and classic/theme.css, plus a few logo rules in BADGE_CSS)
+# Only the directions in PUBLISH are built. The client is shown Classic and Classic Badge; the other two stay defined here
+# and come back by adding them to PUBLISH (their last built pages are in git at commit 0578a52).
 # usage (from the repo root): python3 -I source/site/make_images.py && python3 -I source/site/build.py
 # Plain HTML + CSS + one small JS file. Works on Netlify (form included), GitHub Pages, or from disk.
 import os, json, html
@@ -36,8 +38,23 @@ THEMES = {
         dir='classic', name='Classic', num=3, accent='#C8102E', theme_color='#F4EDE1', scheme='light',
         fonts='https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap',
         cta='Book a fitting', form='booking-classic', icon='../logos/logo-6-ball-mark.svg'),
+    'badge': dict(
+        dir='badge', base='classic', name='Classic Badge', num=4, accent='#C8102E', theme_color='#F4EDE1', scheme='light',
+        fonts='https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap',
+        cta='Book a fitting', form='booking-badge', icon='../logos/logo-7-badge-mark.svg'),
 }
-PUBLISH = ['classic']   # directions to build, in concept-bar order; e.g. ['classic', 'precision', 'coach'] for all three
+PUBLISH = ['classic', 'badge']   # directions to build, in concept-bar order; e.g. ['classic', 'badge', 'precision', 'coach'] for all
+BADGE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'badge-logo.json')))   # Logo 7 outlines, from source/brand/badge_logo.py
+BADGE_CSS = '''
+/* ---- Direction 4: Classic Badge. Everything above is classic/theme.css, copied by build.py; only the logo differs. ---- */
+.lockup-badge { display: block; width: 236px; height: auto; overflow: visible; }
+.header-inner { min-height: 96px; }
+.footer-brand .lockup-badge { width: 300px; }
+@media (max-width: 680px) {
+  .lockup-badge { width: 178px; }
+  .header-inner { min-height: 80px; }
+}
+'''
 SCRIPT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'script-logo.json')))   # Logo 6 outlines, from source/brand/script_logo.py
 NAV = [('starter-set.html', 'Starter Set'), ('lessons.html', 'Lessons'), ('services.html', 'Services'),
        ('gear-guide.html', 'Gear guide'), ('about.html', 'Meet Aaron'), ('visit.html', 'Visit & book')]
@@ -64,7 +81,14 @@ def script_lockup(light=False, uid='hd', cls='lockup-script'):
             f'<path d="{SCRIPT["script"]}" fill="{ink}" stroke="{ink}" stroke-width="{SCRIPT["heft"]}" stroke-linejoin="round"/>'
             f'<path d="{SCRIPT["proshop"]}" transform="translate({SCRIPT["proshop_dx"]} {SCRIPT["proshop_base"]})" fill="{ink}"/>{rules}</svg>')
 
+def badge_lockup(light=False):
+    """Logo 7: the frame badge. The header gets the compact version; the footer (light, on dark) gets the full badge."""
+    v = BADGE['full'] if light else BADGE['compact']
+    return (f'<svg class="lockup-badge" viewBox="{v["viewBox"]}" aria-hidden="true" focusable="false">{v["light" if light else "dark"]}</svg>')
+
 def lockup(t, light=False):
+    if t['dir'] == 'badge':
+        return f'<span class="lockup">{badge_lockup(light)}<span class="sr-only">Players Edge Pro Shop</span></span>'
     if t['dir'] == 'classic':
         return f'<span class="lockup">{script_lockup(light, "ft" if light else "hd")}<span class="sr-only">Players Edge Pro Shop</span></span>'
     if t['dir'] == 'precision':
@@ -282,8 +306,8 @@ def page(t, fname, title, desc, main, ld=False):
 </head>
 <body class="theme-{t['dir']} page-{fname[:-5]}">
 <a class="skip" href="#main">Skip to content</a>
-<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · {f"Direction {t['num']} of {len(PUBLISH)}: {t['name']}" if others else 'For review, not the live site yet'}</p>
-<p class="concept-links">{'<span class="concept-see">See this page in</span>' if others else ''}{''.join(f'<a href="../{o["dir"]}/{fname}">{o["name"]}</a>' for o in others)}<a href="../index.html">{'All concepts' if others else 'Logo, signs and more'}</a></p></div></aside>
+<aside class="concept-bar" aria-label="Design concept notice"><div class="wrap concept-inner"><p><strong>Design concept</strong> · {f"#{t['num']} {t['name']}" if others else 'For review, not the live site yet'}</p>
+<p class="concept-links">{'<span class="concept-see">See this page in</span>' if others else ''}{''.join(f'<a href="../{o["dir"]}/{fname}">#{o["num"]} {o["name"]}</a>' for o in others)}<a href="../index.html">{'Review home' if others else 'Logo, signs and more'}</a></p></div></aside>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="index.html">{lockup(t)}<span class="sr-only">, home</span></a>
@@ -788,9 +812,12 @@ for key in PUBLISH:
     for fname, spec, desc, ld in PAGES:
         if spec is None:
             title = 'Players Edge Pro Shop · Bowling pro shop inside Linn Lanes, Lebanon OR'
-            main = {'precision': home_precision, 'coach': home_coach, 'classic': home_classic}[key](t)
+            main = {'precision': home_precision, 'coach': home_coach, 'classic': home_classic}[t.get('base', key)](t)
         else:
             title, fn = spec
             main = fn(t)
         open(os.path.join(out, fname), 'w', encoding='utf-8').write(page(t, fname, title.replace('&', '&amp;'), desc, main, ld))
+    if t.get('base'):   # a variant reuses its base direction's stylesheet, plus its own logo rules
+        css = open(os.path.join(ROOT, t['base'], 'theme.css'), encoding='utf-8').read()
+        open(os.path.join(out, 'theme.css'), 'w', encoding='utf-8').write(css.rstrip() + '\n' + BADGE_CSS)
     print('built', t['dir'], len(PAGES), 'pages')

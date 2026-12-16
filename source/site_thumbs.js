@@ -1,4 +1,4 @@
-// Screenshots each homepage's opening screen (early concepts A-D and the three full sites) (after its intro animation) for the hub cards.
+// Screenshots each homepage's opening screen (early concepts A-D and the full sites) (after its intro animation) for the hub cards.
 // usage (from the repo root): node source/site_thumbs.js [name ...]   e.g. site-classic; no names = all of them
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 (async () => {
@@ -7,7 +7,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const b = await chromium.launch();
   const pages = { 'home-a': 'concepts/home-a.html', 'home-b': 'concepts/home-b.html', 'home-c': 'concepts/home-c.html',
                   'home-d': 'concepts/home-d.html', 'site-precision': 'precision/index.html', 'site-coach': 'coach/index.html',
-                  'site-classic': 'classic/index.html' };
+                  'site-classic': 'classic/index.html', 'site-badge': 'badge/index.html' };
   const only = process.argv.slice(2);
   for (const [s, file] of Object.entries(pages)) {
     if (only.length && !only.includes(s)) continue;

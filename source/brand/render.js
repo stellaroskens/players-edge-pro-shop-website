@@ -1,9 +1,10 @@
 // Renders the brand mockups (sign, cap, laptop and the 3-up board) for Direction 3 (classic) and Direction 2 (coach),
 // plus Direction 3's hero art and the Logo 6 board.
 // usage (from the repo root): THREE_DIR=<path to an installed three@0.170.0 package> node source/brand/render.js <out-dir> [step ...]
-// steps: hero | logo6 | classic | coach | <brand>-sign | <brand>-cap | <brand>-laptop | <brand>-board   (none = all of them)
+// steps: hero | logo6 | logo7 | classic | coach | <brand>-sign | <brand>-cap | <brand>-laptop | <brand>-board   (none = all of them)
 //   classic / coach: that brand's four files, <out-dir>/<brand>-brand-{sign,cap,laptop,board}.jpg (the board is made from the other three).
 //   logo6: the Logo 6 board, written to logos/logo-6-board@2x.png (run source/brand/script_logo.py first).
+//   logo7: the Logo 7 (Frame Badge) board, written to logos/logo-7-board@2x.png (run source/brand/badge_logo.py first).
 //   hero: Direction 3's ball and lane art, written straight to assets/img/ (classic-ball-1400/700.webp, classic-lane-2400/1200.webp).
 // three.js is loaded from unpkg in the scene files; here those requests are served from THREE_DIR, so no network is needed for it.
 // Each laptop screen is a fresh screenshot of <brand>/index.html (concept bar removed), so it always matches the current site.
@@ -64,12 +65,13 @@ async function serveThree(page) {
       console.log(`wrote assets/img/${name}-{${w1},${w2}}.webp`);
     }
   }
-  if (want('logo6')) {
+  for (const n of ['6', '7']) {
+    if (!want('logo' + n)) continue;
     const page = await browser.newPage({ viewport: { width: 1000, height: 700 }, deviceScaleFactor: 2 });
-    await page.goto('file://' + path.join(__dirname, 'logo6-board.html'), { waitUntil: 'networkidle' });
+    await page.goto('file://' + path.join(__dirname, `logo${n}-board.html`), { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
-    await page.locator('#scene').screenshot({ path: path.join(root, 'logos', 'logo-6-board@2x.png') });
-    await page.close(); console.log('wrote logos/logo-6-board@2x.png');
+    await page.locator('#scene').screenshot({ path: path.join(root, 'logos', `logo-${n}-board@2x.png`) });
+    await page.close(); console.log(`wrote logos/logo-${n}-board@2x.png`);
   }
   for (const [b, cfg] of Object.entries(BRANDS)) {
     if (want(b + '-sign')) await shot(cfg.sign, { width: 1200, height: 500 }, `${b}-brand-sign.jpg`);
